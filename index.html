@@ -1,14 +1,83 @@
-<!-- 1. Supabase लाइब्रेरी लोड करें -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrelimsLab.in - Sign In</title>
 
-<!-- 2. अपना प्रोजेक्ट जोड़ें -->
-<script>
-  const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
-  const SUPABASE_ANON_KEY = 'YOUR_ANON_KEY';
+  <!-- 1. Supabase Client Library -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
 
-  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  <!-- Sign Up and Log In Section -->
+  <div id="auth-section" style="max-width: 400px; margin: 50px auto; font-family: sans-serif;">
+    <h3>Sign In or Create Account</h3>
+    
+    <label for="user-email">Email:</label><br>
+    <input type="email" id="user-email" placeholder="Enter your email" style="width: 100%; padding: 8px; margin-bottom: 10px;" required>
+    <br>
+    
+    <label for="user-password">Password:</label><br>
+    <input type="password" id="user-password" placeholder="Enter your password" style="width: 100%; padding: 8px; margin-bottom: 15px;" required>
+    <br>
 
-  // कनेक्शन चेक करने के लिए
-  console.log('Supabase कनेक्ट हो गया:', supabase);
-</script>
+    <button onclick="signUpUser()" style="padding: 10px 15px; cursor: pointer;">Sign Up</button>
+    <button onclick="loginUser()" style="padding: 10px 15px; cursor: pointer;">Log In</button>
+  </div>
 
+  <script>
+    // 2. Initialize Supabase
+    const SUPABASE_URL = 'https://qyyzjkndvllbwptjcwia.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_wnn1s8y-wplms4X_MJeevw_QhgBFbpk';
+
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // Sign Up Function
+    async function signUpUser() {
+      const email = document.getElementById('user-email').value;
+      const password = document.getElementById('user-password').value;
+
+      if (!email || !password) {
+        alert('कृपया ईमेल और पासवर्ड भरें');
+        return;
+      }
+
+      const { data, error } = await supabaseClient.auth.signUp({ 
+        email: email, 
+        password: password 
+      });
+
+      if (error) {
+        alert('Error: ' + error.message);
+      } else {
+        alert('Check your email for confirmation link!');
+      }
+    }
+
+    // Log In Function
+    async function loginUser() {
+      const email = document.getElementById('user-email').value;
+      const password = document.getElementById('user-password').value;
+
+      if (!email || !password) {
+        alert('कृपया ईमेल और पासवर्ड भरें');
+        return;
+      }
+
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ 
+        email: email, 
+        password: password 
+      });
+
+      if (error) {
+        alert('Error: ' + error.message);
+      } else {
+        alert('Logged in successfully!');
+        console.log('User session:', data.session);
+      }
+    }
+  </script>
+
+</body>
+</html>
