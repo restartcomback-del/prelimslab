@@ -8804,7 +8804,7 @@ Explanation: The MPC is a 6-member statutory body chaired by the RBI Governor th
         return;
       }
       setAuthStatus('Creating account…', false);
-      const { data, error } = await client.auth.signUp({ email, password });
+      const { data, error } = await client.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + window.location.pathname } });
       if (error) { setAuthStatus(error.message, true); alert(error.message); }
       else { setAuthStatus('Check your email for verification!', false); alert('Check your email for verification!'); }
     }
