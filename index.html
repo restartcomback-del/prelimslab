@@ -1137,36 +1137,6 @@
       </div>
 
       <!-- Quick Stats Row -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-3.5 shadow-sm">
-          <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
-            <i data-lucide="folder-kanban" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <div id="stat-folders-label" class="text-xs font-medium text-slate-500">Subject Folders</div>
-            <div id="home-folder-stat" class="text-sm font-bold text-slate-900">8 Folders</div>
-          </div>
-        </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-3.5 shadow-sm">
-          <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-            <i data-lucide="file-check-2" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <div id="stat-tests-label" class="text-xs font-medium text-slate-500">Your Added Tests</div>
-            <div id="home-bank-stat" class="text-sm font-bold text-slate-900">1 Test &bull; 25 Questions</div>
-          </div>
-        </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-3.5 shadow-sm">
-          <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
-            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <div id="stat-attempts-label" class="text-xs font-medium text-slate-500">Completed Attempts</div>
-            <div id="home-attempt-stat" class="text-sm font-bold text-slate-900">0 tests completed</div>
-          </div>
-        </div>
-      </div>
-
       <!-- Dedicated PYQs (2013–2026) Separate Folder Card -->
       <div id="home-pyq-banner"></div>
 
@@ -3965,11 +3935,11 @@
       const loadedYears = [...new Set(pyqSuites.map(s => s.year).filter(Boolean))].sort((a, b) => b - a);
       const mockSuitesCount = allSuites.filter(s => s.folderId !== 'pyq' && !s.isPyq).length;
 
-      $('home-folder-stat').textContent = state.lang === 'hi' ? `${FOLDERS.length} विषय + 1 PYQ फ़ोल्डर` : `${FOLDERS.length} Subject + 1 PYQ Folder`;
-      $('home-bank-stat').textContent = state.lang === 'hi'
+      if ($('home-folder-stat')) $('home-folder-stat').textContent = state.lang === 'hi' ? `${FOLDERS.length} विषय + 1 PYQ फ़ोल्डर` : `${FOLDERS.length} Subject + 1 PYQ Folder`;
+      if ($('home-bank-stat')) $('home-bank-stat').textContent = state.lang === 'hi'
         ? `${allSuites.length} टेस्ट • ${totalQs} प्रश्न`
         : `${allSuites.length} Test${allSuites.length === 1 ? '' : 's'} • ${totalQs} Questions`;
-      $('home-attempt-stat').textContent = state.lang === 'hi'
+      if ($('home-attempt-stat')) $('home-attempt-stat').textContent = state.lang === 'hi'
         ? `${state.history.length} प्रयास पूर्ण`
         : `${state.history.length} test${state.history.length === 1 ? '' : 's'} completed`;
 
