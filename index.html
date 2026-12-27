@@ -116,6 +116,13 @@
     body.dark #pred-dynamic-box .text-slate-900 { color: #f8fafc !important; }
     body.dark #pred-dynamic-box .text-slate-600 { color: #cbd5e1 !important; }
     body.dark #pred-preview-chips .pred-chip {
+    /* === Folder Sub-Subject Separated Cards === */
+    body.dark .subtopic-sep-card { background: #1e293b !important; border-color: #334155 !important; }
+    body.dark .subtopic-sep-card .text-slate-900 { color: #f8fafc !important; }
+    body.dark .subtopic-sep-card .text-slate-500 { color: #cbd5e1 !important; }
+    body.dark .subtopic-sep-card .sub-q-btn-15 { background: #312e81 !important; color: #e0e7ff !important; border-color: #6366f1 !important; }
+    body.dark .subtopic-sep-card .sub-q-btn-25 { background: #4f46e5 !important; color: #ffffff !important; }
+    body.dark #folder-subtopics-heading { color: #f8fafc !important; }
       background: #1e293b !important;
       border-color: #475569 !important;
       color: #e2e8f0 !important;
@@ -167,6 +174,19 @@
   
     /* === Comprehensive Dark Mode Contrast Polish === */
     /* PYQ Bank Banner Card (renamed to #open-pyq-folder-card-wrap) */
+    
+    body.dark #open-predict-folder-card-wrap {
+      background: linear-gradient(135deg, #2e1065 0%, #0f172a 55%, #064e3b 100%) !important;
+      border-color: #8b5cf6 !important;
+    }
+    body.dark #open-predict-folder-card-wrap .text-slate-900 { color: #f8fafc !important; }
+    body.dark #open-predict-folder-card-wrap .text-slate-600 { color: #cbd5e1 !important; }
+    body.dark #open-predict-folder-card {
+      background: #7c3aed !important;
+      color: #ffffff !important;
+      border: 1px solid #a78bfa !important;
+    }
+    body.dark #open-predict-folder-card:hover { background: #8b5cf6 !important; }
     body.dark #open-pyq-folder-card-wrap {
       background: linear-gradient(135deg, #1e293b 0%, #0f172a 55%, #1e1b4b 100%) !important;
       border-color: #d97706 !important;
@@ -691,17 +711,16 @@
 
   
     /* ===== High-Contrast Dark Mode Fix (all text, badges, gradients & buttons) ===== */
-    body.dark #home-pyq-banner button,
-    body.dark #open-pyq-folder-card {
+    body.dark #open-pyq-folder-card-wrap {
       background: linear-gradient(90deg, #1e293b 0%, #0f172a 55%, #1e1b4b 100%) !important;
       border-color: #d97706 !important;
       color: #f8fafc !important;
     }
-    body.dark #open-pyq-folder-card .text-slate-900,
-    body.dark #open-pyq-folder-card .text-slate-600 {
+    body.dark #open-pyq-folder-card-wrap .text-slate-900,
+    body.dark #open-pyq-folder-card-wrap .text-slate-600 {
       color: #f8fafc !important;
     }
-    body.dark #open-pyq-folder-card p {
+    body.dark #open-pyq-folder-card-wrap p {
       color: #cbd5e1 !important;
     }
     body.dark .text-slate-400 { color: #94a3b8 !important; }
@@ -834,13 +853,20 @@
 
   
     /* === 2027 Prediction Lab Folder Styles === */
-    #open-predict-folder-card {
+    #open-predict-folder-card-wrap {
       background: linear-gradient(135deg, #f5f3ff 0%, #ffffff 48%, #ecfdf5 100%);
       border-color: rgba(139, 92, 246, 0.55);
     }
-    #open-predict-folder-card:hover {
+    #open-predict-folder-card-wrap:hover {
       border-color: #7c3aed;
       box-shadow: 0 8px 24px -6px rgba(109, 40, 217, 0.22);
+    }
+    #open-predict-folder-card {
+      background: #7c3aed !important;
+      color: #ffffff !important;
+    }
+    #open-predict-folder-card:hover {
+      background: #6d28d9 !important;
     }
     .pred-topic-card {
       background: #ffffff;
@@ -872,17 +898,17 @@
     .pred-pill:hover { border-color: #7c3aed; color: #5b21b6; background: #f5f3ff; }
     .pred-pill.active { background: #6d28d9; border-color: #6d28d9; color: #ffffff; }
 
-    body.dark #open-predict-folder-card {
+    body.dark #open-predict-folder-card-wrap {
       background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 55%, #064e3b 100%) !important;
       border-color: #8b5cf6 !important;
       color: #f8fafc !important;
     }
-    body.dark #open-predict-folder-card h3,
-    body.dark #open-predict-folder-card .pred-banner-title {
+    body.dark #open-predict-folder-card-wrap h3,
+    body.dark #open-predict-folder-card-wrap .pred-banner-title {
       color: #ffffff !important;
     }
-    body.dark #open-predict-folder-card p,
-    body.dark #open-predict-folder-card .pred-banner-sub {
+    body.dark #open-predict-folder-card-wrap p,
+    body.dark #open-predict-folder-card-wrap .pred-banner-sub {
       color: #e2e8f0 !important;
     }
     body.dark #view-predict .pred-surface {
@@ -1439,51 +1465,18 @@
         </div>
         <div id="top-att-pills" class="flex items-center gap-1.5 overflow-x-auto pb-0.5" style="scrollbar-width:none;"></div>
       </div>
-      <!-- Compact Hero Banner -->
-      <div class="rounded-2xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-blue-700 text-white p-6 sm:p-7 shadow-md relative overflow-hidden">
-        <div class="relative z-10 max-w-3xl space-y-2.5">
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-amber-300 text-xs font-semibold">
-            <i data-lucide="folders" class="w-3.5 h-3.5"></i>
-            <span id="hero-badge-text">PrelimsLab.in &bull; Official Marking +2.00 / &minus;0.67</span>
-          </div>
-          <h1 id="hero-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
-            Subject-Wise Folders for Your Own Mock Tests
-          </h1>
-          <p id="hero-desc" class="hidden"></p>
-          <div class="flex flex-wrap items-center gap-2.5 pt-2">
-            <button id="hero-open-pyq" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm shadow transition">
-              <i data-lucide="archive" class="w-4 h-4"></i>
-              <span id="hero-btn-pyq">Open PYQs (2013–2026)</span>
-            </button>
-            <button id="hero-open-polity" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm border border-white/20 transition">
-              <i data-lucide="play" class="w-4 h-4"></i>
-              <span id="hero-btn-polity">Start Polity T1 (25 Qs)</span>
-            </button>
-            <button id="hero-import-pdf" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/20 transition">
-              <i data-lucide="file-up" class="w-4 h-4"></i>
-              <span id="hero-btn-import">Import New PDF</span>
-            </button>
-            <button type="button" id="open-live-ca-card" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600/90 hover:bg-red-500 text-white font-bold text-xs sm:text-sm border border-red-400/50 shadow transition cursor-pointer">
-              <span class="inline-flex h-2 w-2 rounded-full bg-white animate-pulse"></span>
-              <span>Current Affairs LIVE</span>
-            </button>
-          </div>
-        </div>
-        <div class="hidden md:block absolute -right-12 -top-12 w-72 h-72 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none"></div>
-      </div>
-
       <!-- Quick Stats Row -->
-      <!-- Dedicated PYQs (2013–2026) Separate Folder Card -->
-      <div id="home-pyq-banner"></div>
-
-      <!-- Dedicated 2027 Prediction Lab (AI PYQ Forecast) Folder Card -->
-      <div id="home-predict-banner"></div>
+      <!-- Compact Side-by-Side PYQ Bank + 2027 Prediction Cards -->
+      <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+        <div id="home-pyq-banner" class="min-w-0"></div>
+        <div id="home-predict-banner" class="min-w-0"></div>
+      </div>
 
       <!-- Folder Header -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
         <div>
-          <h2 id="folders-heading" class="text-lg font-bold text-slate-900">Subject Folders</h2>
-          <p id="folders-sub" class="text-xs text-slate-500">Click any folder to view tests inside or add a new PDF.</p>
+          <h2 id="folders-heading" class="text-lg font-bold text-slate-900">Subjects</h2>
+          <p id="folders-sub" class="hidden"></p>
         </div>
       </div>
 
@@ -1760,6 +1753,14 @@
 
       <div id="folder-subject-filters" class="hidden flex flex-wrap items-center gap-2"></div>
       <div id="folder-year-filters" class="hidden flex flex-wrap items-center gap-2"></div>
+
+      <!-- Separated Sub-Sections / Sub-Topics inside Subject Folder -->
+      <div id="folder-subtopics-panel" class="hidden space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 id="folder-subtopics-heading" class="text-sm font-extrabold text-slate-900">Sub-Sections</h3>
+        </div>
+        <div id="folder-subtopics-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
 
       <!-- Section-Wise PYQ Subtopics Grid -->
       <div id="pyq-sections-grid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -2926,12 +2927,12 @@
     // 1. SUBJECT FOLDERS (Clean Library — Ready for Your PDFs)
     // =========================================================================
     const FOLDERS = [
-      { id: 'polity', name: 'Indian Polity', nameHi: 'भारतीय राजव्यवस्था', icon: 'scale', color: 'bg-blue-50 text-blue-700 border-blue-200' },
-      { id: 'economy', name: 'Indian Economy', nameHi: 'भारतीय अर्थव्यवस्था', icon: 'trending-up', color: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
       { id: 'history', name: 'History & Culture', nameHi: 'इतिहास एवं संस्कृति', icon: 'scroll-text', color: 'bg-purple-50 text-purple-700 border-purple-200' },
       { id: 'geography', name: 'Geography', nameHi: 'भूगोल', icon: 'globe', color: 'bg-sky-50 text-sky-700 border-sky-200' },
+      { id: 'polity', name: 'Indian Polity', nameHi: 'भारतीय राजव्यवस्था', icon: 'scale', color: 'bg-blue-50 text-blue-700 border-blue-200' },
+      { id: 'economy', name: 'Indian Economy', nameHi: 'भारतीय अर्थव्यवस्था', icon: 'trending-up', color: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
       { id: 'environment', name: 'Environment & Ecology', nameHi: 'पर्यावरण एवं पारिस्थितिकी', icon: 'trees', color: 'bg-teal-50 text-teal-700 border-teal-200' },
-      { id: 'scitech', name: 'Science & Tech', nameHi: 'विज्ञान एवं प्रौद्योगिकी', icon: 'cpu', color: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
+      { id: 'scitech', name: 'Science & Technology', nameHi: 'विज्ञान एवं प्रौद्योगिकी', icon: 'cpu', color: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
       { id: 'current', name: 'Current Affairs', nameHi: 'समसामयिकी', icon: 'newspaper', color: 'bg-amber-50 text-amber-700 border-amber-200' },
       { id: 'csat', name: 'CSAT (Paper-II)', nameHi: 'सीसैट (पेपर-II)', icon: 'calculator', color: 'bg-rose-50 text-rose-700 border-rose-200' }
     ];
@@ -3844,11 +3845,19 @@
     function getQuestionById(id) { return getAllQuestions().find(q => q.id === id); }
     function getAllSuites() { return [...TEST_SUITES, ...state.customSuites]; }
 
+    function toAsciiDigits(val) {
+      if (typeof val === 'string') {
+        return val.replace(/[\u0966-\u096F]/g, d => String(d.charCodeAt(0) - 0x0966));
+      }
+      if (Array.isArray(val)) return val.map(toAsciiDigits);
+      return val;
+    }
+
     function qText(q, field) {
       if (state.lang === 'hi') {
         const hiVal = q[field + 'Hi'];
         if (hiVal !== undefined && hiVal !== null && (Array.isArray(hiVal) ? hiVal.length > 0 : String(hiVal).length > 0)) {
-          return hiVal;
+          return toAsciiDigits(hiVal);
         }
       }
       return q[field];
@@ -3905,12 +3914,12 @@
       if ($('lang-hi-btn')) $('lang-hi-btn').className = isHi ? 'px-2 py-1 rounded-md text-[11px] font-bold bg-white text-slate-900 shadow-sm' : 'px-2 py-1 rounded-md text-[11px] font-bold text-slate-500 hover:text-slate-900';
       if ($('test-lang-toggle')) $('test-lang-toggle').textContent = isHi ? 'हिन्दी ✓ (EN)' : 'EN ✓ (हिन्दी)';
 
-      $('hero-title').textContent = isHi ? 'आपके मॉक टेस्ट के लिए विषय-वार फ़ोल्डर' : 'Subject-Wise Folders for Your Own Mock Tests';
-      $('hero-desc').textContent = isHi
+      if ($('hero-title')) $('hero-title').textContent = isHi ? 'आपके मॉक टेस्ट के लिए विषय-वार फ़ोल्डर' : 'Subject-Wise Folders for Your Own Mock Tests';
+      if ($('hero-desc')) $('hero-desc').textContent = isHi
         ? 'अब कोई पहले से जोड़े गए AI प्रश्न नहीं — केवल आपके PDF टेस्ट, विषय के अनुसार फ़ोल्डर में, अंग्रेज़ी और हिन्दी दोनों भाषाओं में।'
         : 'No pre-added AI questions — only your uploaded tests, organized cleanly by subject in both English and Hindi. Open any folder or import a new PDF anytime.';
-      $('hero-btn-polity').textContent = isHi ? 'Polity T1 शुरू करें (25 प्रश्न)' : 'Start Polity T1 (25 Qs)';
-      $('hero-btn-import').textContent = isHi ? 'नया PDF जोड़ें' : 'Import New PDF';
+      if ($('hero-btn-polity')) $('hero-btn-polity').textContent = isHi ? 'Polity T1 शुरू करें (25 प्रश्न)' : 'Start Polity T1 (25 Qs)';
+      if ($('hero-btn-import')) $('hero-btn-import').textContent = isHi ? 'नया PDF जोड़ें' : 'Import New PDF';
       $('folders-heading').textContent = isHi ? 'विषय फ़ोल्डर' : 'Subject Folders';
       $('folders-sub').textContent = isHi ? 'अंदर के टेस्ट देखने या नया PDF जोड़ने के लिए किसी भी फ़ोल्डर पर क्लिक करें।' : 'Click any folder to view tests inside or add a new PDF.';
       $('btn-prev-label').textContent = isHi ? 'पिछला' : 'Prev';
@@ -4343,7 +4352,7 @@
         if ((field === 'stem' || field === 'prompt') && typeof base === 'string') return applyInstantUpscHi(base);
         return base;
       }
-      return _origQText(q, field);
+      return toAsciiDigits(_origQText(q, field));
     };
 
     function setLanguage(lang) {
@@ -4431,60 +4440,25 @@
       if (typeof renderProPerformanceTracker === 'function') renderProPerformanceTracker();
       if (typeof renderProFlashcards === 'function') renderProFlashcards();
       if (typeof renderRevisionScheduler === 'function') renderRevisionScheduler();
-      const predBanner = $('home-predict-banner');
-      if (predBanner && typeof PRED_2027_DATA !== 'undefined') {
-        const pTotal = PRED_2027_DATA.questions.length;
-        const pSubjs = PRED_2027_DATA.meta.length;
-        const pTopics = PRED_2027_DATA.topics.length;
-        predBanner.innerHTML = `
-          <button id="open-predict-folder-card" class="w-full text-left rounded-2xl border-2 p-5 sm:p-6 shadow-sm transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="flex items-start sm:items-center gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-600 to-emerald-500 text-white flex items-center justify-center text-2xl shadow-sm shrink-0">🔮</div>
-              <div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="pred-banner-title text-base sm:text-lg font-extrabold text-slate-900">2027 Prediction Lab — PYQ-Based Forecast</h3>
-                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 border border-violet-200">Separate Folder</span>
-                </div>
-                <p class="pred-banner-sub text-xs sm:text-sm text-slate-600 mt-1">
-                  <strong>${pTotal} Original Predicted Qs</strong> • ${pSubjs} Subjects (10 GS + CSAT) • ${pTopics} High-Yield Topics • Built from 4,369 Live PYQs (1995–2026)
-                </p>
-              </div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <span class="px-3.5 py-2 rounded-xl bg-violet-600 text-white text-xs font-bold shadow-sm">Open Folder →</span>
-            </div>
-          </button>`;
-        const openPredBtn = $('open-predict-folder-card');
-        if (openPredBtn) openPredBtn.addEventListener('click', () => switchView('predict'));
-      }
-
       const pyqBanner = $('home-pyq-banner');
       if (pyqBanner) {
         pyqBanner.innerHTML = `
-          <div id="open-pyq-folder-card-wrap" class="w-full text-left rounded-2xl border-2 border-amber-300/80 bg-gradient-to-r from-amber-50 via-white to-indigo-50/70 p-5 sm:p-6 shadow-sm transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="flex items-start sm:items-center gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center shrink-0 shadow-sm">
-                <i data-lucide="archive" class="w-6 h-6"></i>
-              </div>
-              <div class="space-y-1">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-base sm:text-lg font-extrabold text-slate-900">${state.lang === 'hi' ? 'UPSC PYQ बैंक — Section-Wise (1995–2026)' : 'UPSC PYQ Bank — Section-Wise (1995–2026)'}</span>
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">3,976 Qs + Analysis</span>
-                </div>
-                <p class="text-xs sm:text-sm text-slate-600">
-                  ${state.lang === 'hi'
-                    ? `1995–2026 • 10 विषय • CSAT (${pyqSuites.length} पेपर)`
-                    : `1995–2026 • 10 Subjects • CSAT (${pyqSuites.length} papers)`}
-                </p>
+          <div id="open-pyq-folder-card-wrap" class="h-full rounded-2xl border-2 border-amber-300/80 bg-gradient-to-br from-amber-50 via-white to-indigo-50/70 p-3 sm:p-4 shadow-sm flex flex-col justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center shrink-0 shadow-sm text-base">📚</div>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-extrabold text-slate-900 leading-tight truncate">${state.lang === 'hi' ? 'PYQ बैंक' : 'PYQ Bank'}</div>
+                <div class="text-[10px] sm:text-xs font-semibold text-slate-600 truncate">1995–2026 • 3,976 Qs</div>
               </div>
             </div>
-            <button type="button" id="open-pyq-folder-card" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold shrink-0 self-start sm:self-center cursor-pointer transition">
-              <span>${state.lang === 'hi' ? 'PYQ खोलें' : 'Open PYQs'}</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            <button type="button" id="open-pyq-folder-card" class="w-full inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-[11px] sm:text-xs font-bold cursor-pointer transition">
+              <span>${state.lang === 'hi' ? 'खोलें' : 'Open'}</span>
+              <span>→</span>
             </button>
           </div>
         `;
-        $('open-pyq-folder-card').addEventListener('click', () => {
+        const openPyqBtn = $('open-pyq-folder-card');
+        if (openPyqBtn) openPyqBtn.addEventListener('click', () => {
           state.activeFolderId = 'pyq';
           state.activePyqSubject = 'all';
           state.activeYearFilter = 'all';
@@ -4492,23 +4466,61 @@
         });
       }
 
+      const predBanner = $('home-predict-banner');
+      if (predBanner && typeof PRED_2027_DATA !== 'undefined') {
+        const pTotal = PRED_2027_DATA.questions.length;
+        const pSubjs = PRED_2027_DATA.meta.length;
+        const pTopics = PRED_2027_DATA.topics.length;
+        predBanner.innerHTML = `
+          <div id="open-predict-folder-card-wrap" class="h-full rounded-2xl border-2 border-violet-300/80 bg-gradient-to-br from-violet-50 via-white to-emerald-50/70 p-3 sm:p-4 shadow-sm flex flex-col justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-emerald-500 text-white flex items-center justify-center shrink-0 shadow-sm text-base">🔮</div>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-extrabold text-slate-900 leading-tight truncate">${state.lang === 'hi' ? '2027 अनुमान' : '2027 Predict'}</div>
+                <div class="text-[10px] sm:text-xs font-semibold text-slate-600 truncate">${pTotal} ${state.lang === 'hi' ? 'प्रश्न' : 'Qs'} • ${pSubjs} ${state.lang === 'hi' ? 'विषय' : 'Subj'}</div>
+              </div>
+            </div>
+            <button type="button" id="open-predict-folder-card" onclick="if(typeof switchView==='function') switchView('predict');" class="w-full inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-[11px] sm:text-xs font-bold cursor-pointer transition">
+              <span>${state.lang === 'hi' ? 'खोलें' : 'Open'}</span>
+              <span>→</span>
+            </button>
+          </div>
+        `;
+        const openPredBtn = $('open-predict-folder-card');
+        if (openPredBtn) openPredBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          switchView('predict');
+        });
+      }
+
       const grid = $('folders-grid');
-      grid.innerHTML = FOLDERS.map(f => {
+      const orderedFolders = FOLDERS.map((f, origIdx) => {
         const suitesInFolder = allSuites.filter(s => s.folderId === f.id && !s.isPyq);
         const qCount = suitesInFolder.reduce((acc, s) => acc + s.questionIds.length, 0);
-        const hasTests = suitesInFolder.length > 0;
+        return { f, origIdx, suitesInFolder, qCount, hasTests: suitesInFolder.length > 0 };
+      }).sort((a, b) => {
+        if (b.suitesInFolder.length !== a.suitesInFolder.length) return b.suitesInFolder.length - a.suitesInFolder.length;
+        if (b.qCount !== a.qCount) return b.qCount - a.qCount;
+        return a.origIdx - b.origIdx;
+      });
+      grid.innerHTML = orderedFolders.map(({ f, suitesInFolder, qCount, hasTests }, idx) => {
+        const num = idx + 1;
         return `
           <div class="folder-card text-left bg-white rounded-2xl border border-slate-200 hover:border-indigo-300 p-5 shadow-sm transition flex flex-col justify-between gap-4">
             <div class="flex items-start justify-between gap-2 w-full">
-              <div class="w-11 h-11 rounded-xl border ${f.color} flex items-center justify-center shrink-0">
-                <i data-lucide="${f.icon}" class="w-5 h-5"></i>
+              <div class="flex items-center gap-2">
+                <div class="w-11 h-11 rounded-xl border ${f.color} flex items-center justify-center shrink-0">
+                  <i data-lucide="${f.icon}" class="w-5 h-5"></i>
+                </div>
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-slate-100 border border-slate-200 text-[11px] font-extrabold text-slate-700">${num}</span>
               </div>
               <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${hasTests ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-400'}">
                 ${suitesInFolder.length} ${state.lang === 'hi' ? 'टेस्ट' : (suitesInFolder.length === 1 ? 'Test' : 'Tests')}
               </span>
             </div>
             <div class="space-y-1">
-              <div class="text-sm sm:text-base font-bold text-slate-900">${folderName(f)}</div>
+              <div class="text-sm sm:text-base font-bold text-slate-900">${num}. ${folderName(f)}</div>
               <div class="text-xs text-slate-500">
                 ${hasTests
                   ? (state.lang === 'hi' ? `${qCount} प्रश्न उपलब्ध` : `${qCount} question${qCount === 1 ? '' : 's'} ready`)
@@ -4655,7 +4667,8 @@
           </div>
         `;
         $('empty-folder-import-btn').addEventListener('click', () => switchView('import'));
-        if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+        if (typeof window.renderFolderSubtopics === 'function') window.renderFolderSubtopics(folderId);
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
         return;
       }
 
@@ -5784,8 +5797,8 @@ Explanation: The MPC is a 6-member statutory body chaired by the RBI Governor th
 
       if ($('nav-pyq-btn')) $('nav-pyq-btn').addEventListener('click', () => { state.activeFolderId = 'pyq'; state.activePyqSubject = 'all'; state.activeYearFilter = 'all'; switchView('folder'); });
       if ($('hero-open-pyq')) $('hero-open-pyq').addEventListener('click', () => { state.activeFolderId = 'pyq'; state.activePyqSubject = 'all'; state.activeYearFilter = 'all'; switchView('folder'); });
-      $('hero-open-polity').addEventListener('click', () => startTest('polity-t1', state.selectedMode));
-      $('hero-import-pdf').addEventListener('click', () => switchView('import'));
+      if ($('hero-open-polity')) $('hero-open-polity').addEventListener('click', () => startTest('polity-t1', state.selectedMode));
+      if ($('hero-import-pdf')) $('hero-import-pdf').addEventListener('click', () => switchView('import'));
       $('folder-back-btn').addEventListener('click', () => switchView('home'));
       $('folder-add-pdf-btn').addEventListener('click', () => switchView('import'));
       $('mode-exam-btn').addEventListener('click', () => { state.selectedMode = 'exam'; renderFolderView(state.activeFolderId); });
@@ -11091,6 +11104,210 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootLangSync);
     else bootLangSync();
+  })();
+  </script>
+
+  <script>
+  (function() {
+    var FOLDER_TO_PYQ_SUBJS = {
+      history: ['Ancient History', 'Medieval History', 'Modern History', 'Art & Culture'],
+      geography: ['Geography'],
+      polity: ['Indian Polity'],
+      economy: ['Indian Economy'],
+      environment: ['Environment & Ecology'],
+      scitech: ['Science & Technology'],
+      current: ['Current Affairs'],
+      csat: ['Quantitative Aptitude & Reasoning']
+    };
+
+    var SUBJ_HI = {
+      'Ancient History': 'प्राचीन इतिहास',
+      'Medieval History': 'मध्यकालीन इतिहास',
+      'Modern History': 'आधुनिक इतिहास',
+      'Art & Culture': 'कला एवं संस्कृति',
+      'Geography': 'भूगोल',
+      'Indian Polity': 'भारतीय राजव्यवस्था',
+      'Indian Economy': 'भारतीय अर्थव्यवस्था',
+      'Environment & Ecology': 'पर्यावरण एवं पारिस्थितिकी',
+      'Science & Technology': 'विज्ञान एवं प्रौद्योगिकी',
+      'Current Affairs': 'समसामयिकी',
+      'Quantitative Aptitude & Reasoning': 'गणित एवं तर्कशक्ति'
+    };
+
+    var SUBJ_ICON = {
+      'Ancient History': '🏛️',
+      'Medieval History': '🏰',
+      'Modern History': '📜',
+      'Art & Culture': '🎨',
+      'Geography': '🌍',
+      'Indian Polity': '⚖️',
+      'Indian Economy': '📈',
+      'Environment & Ecology': '🌿',
+      'Science & Technology': '🔬',
+      'Current Affairs': '📰',
+      'Quantitative Aptitude & Reasoning': '🧮'
+    };
+
+    function randFloat() {
+      try {
+        if (typeof crypto !== 'undefined' && crypto && typeof crypto.getRandomValues === 'function') {
+          var b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] / 4294967296;
+        }
+      } catch (e) {}
+      return Math.random();
+    }
+    function shuffle(arr) {
+      for (var i = arr.length - 1; i > 0; i--) {
+        var j = Math.floor(randFloat() * (i + 1));
+        var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+      }
+      return arr;
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    window.startSubSectionTest = function(kind, keyVal, count) {
+      var n = (Number(count) === 25) ? 25 : 15;
+      if (typeof SECTION_PYQ_DATA !== 'object' || !SECTION_PYQ_DATA || !Array.isArray(SECTION_PYQ_DATA.items)) return;
+      var items = SECTION_PYQ_DATA.items;
+      var subjects = SECTION_PYQ_DATA.subjects || [];
+      var subtopics = SECTION_PYQ_DATA.subtopics || [];
+      var pool = [];
+      var label = keyVal;
+
+      for (var i = 0; i < items.length; i++) {
+        var r = items[i];
+        if (!r || !Array.isArray(r[5]) || r[5].length < 4) continue;
+        if (typeof r[6] !== 'number' || r[6] < 0 || r[6] > 3) continue;
+        if (kind === 'subject') {
+          if (subjects[r[2]] === keyVal) pool.push('secpyq-' + i);
+        } else if (kind === 'subtopic') {
+          if (String(r[3]) === String(keyVal)) pool.push('secpyq-' + i);
+        }
+      }
+      if (kind === 'subtopic') {
+        var st = subtopics[Number(keyVal)];
+        if (st && st[1]) label = st[1];
+      }
+      if (!pool.length) {
+        if (typeof showToast === 'function') showToast('No questions found.');
+        return;
+      }
+      shuffle(pool);
+      var picked = pool.slice(0, Math.min(n, pool.length));
+      picked.forEach(function(id) { if (typeof getQuestionById === 'function') getQuestionById(id); });
+
+      var isHi = (typeof state !== 'undefined' && state.lang === 'hi');
+      var dispTitle = (kind === 'subject' && isHi && SUBJ_HI[label]) ? SUBJ_HI[label] : label;
+      var suiteId = 'temp-sub-' + Date.now() + '-' + Math.floor(randFloat() * 10000);
+      pyqState.tempSuites[suiteId] = {
+        id: suiteId,
+        folderId: (typeof state !== 'undefined' && state.activeFolderId) ? state.activeFolderId : 'pyq',
+        isPyq: true,
+        title: dispTitle + ' (' + picked.length + (isHi ? ' प्रश्न)' : ' Qs)'),
+        subtitle: (isHi ? 'विभाजित अभ्यास • वर्ष सहित' : 'Sub-Section Practice • With Year'),
+        durationMin: Math.max(10, Math.round(picked.length * 1.2)),
+        questionIds: picked,
+        subjects: [label]
+      };
+      if (typeof startTest === 'function') {
+        startTest(suiteId, (typeof state !== 'undefined' && state.selectedMode) ? state.selectedMode : 'exam');
+        if (typeof syncActiveTestToHistory === 'function') syncActiveTestToHistory('in_progress');
+      }
+    };
+
+    window.renderFolderSubtopics = function(folderId) {
+      // Subject folders hold ONLY uploaded/added PDF tests; PYQs live strictly in PYQ Bank
+      var _pOnly = document.getElementById('folder-subtopics-panel');
+      var _gOnly = document.getElementById('folder-subtopics-grid');
+      if (_pOnly) _pOnly.classList.add('hidden');
+      if (_gOnly) _gOnly.innerHTML = '';
+      return;
+      var panel = document.getElementById('folder-subtopics-panel');
+      var grid = document.getElementById('folder-subtopics-grid');
+      var h = document.getElementById('folder-subtopics-heading');
+      if (!panel || !grid) return;
+
+      var targetSubjs = FOLDER_TO_PYQ_SUBJS[folderId];
+      if (!targetSubjs || typeof SECTION_PYQ_DATA !== 'object' || !SECTION_PYQ_DATA || !Array.isArray(SECTION_PYQ_DATA.items)) {
+        panel.classList.add('hidden');
+        grid.innerHTML = '';
+        return;
+      }
+
+      var isHi = (typeof state !== 'undefined' && state.lang === 'hi');
+      var items = SECTION_PYQ_DATA.items;
+      var subjects = SECTION_PYQ_DATA.subjects || [];
+      var subtopics = SECTION_PYQ_DATA.subtopics || [];
+      var cards = [];
+
+      if (folderId === 'history') {
+        if (h) h.textContent = isHi ? 'इतिहास के भाग' : 'History Sections';
+        targetSubjs.forEach(function(sName) {
+          var cnt = 0;
+          for (var i = 0; i < items.length; i++) {
+            var r = items[i];
+            if (r && subjects[r[2]] === sName && Array.isArray(r[5]) && r[5].length >= 4 && typeof r[6] === 'number' && r[6] >= 0) cnt++;
+          }
+          if (cnt > 0) {
+            cards.push({ kind: 'subject', key: sName, icon: SUBJ_ICON[sName] || '📚', label: isHi ? (SUBJ_HI[sName] || sName) : sName, count: cnt });
+          }
+        });
+      } else {
+        if (h) h.textContent = isHi ? 'उप-विषय' : 'Sub-Topics';
+        var sIdxSet = {};
+        subjects.forEach(function(sn, idx) { if (targetSubjs.indexOf(sn) !== -1) sIdxSet[idx] = true; });
+        var counts = {};
+        for (var j = 0; j < items.length; j++) {
+          var it = items[j];
+          if (!it || !sIdxSet[it[2]]) continue;
+          if (!Array.isArray(it[5]) || it[5].length < 4 || typeof it[6] !== 'number' || it[6] < 0) continue;
+          counts[it[3]] = (counts[it[3]] || 0) + 1;
+        }
+        var sortedSt = Object.keys(counts).sort(function(a, b) { return counts[b] - counts[a]; }).slice(0, 12);
+        var fallbackIcon = SUBJ_ICON[targetSubjs[0]] || '📘';
+        sortedSt.forEach(function(stIdx) {
+          var stMeta = subtopics[Number(stIdx)];
+          if (!stMeta || !stMeta[1]) return;
+          cards.push({ kind: 'subtopic', key: stIdx, icon: fallbackIcon, label: stMeta[1], count: counts[stIdx] });
+        });
+      }
+
+      if (!cards.length) {
+        panel.classList.add('hidden');
+        grid.innerHTML = '';
+        return;
+      }
+
+      panel.classList.remove('hidden');
+      grid.innerHTML = cards.map(function(c) {
+        return '<div class="subtopic-sep-card bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex flex-col justify-between gap-2.5">' +
+          '<div class="flex items-start justify-between gap-2">' +
+            '<div class="flex items-center gap-2 min-w-0">' +
+              '<span class="text-base shrink-0">' + c.icon + '</span>' +
+              '<span class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">' + esc(c.label) + '</span>' +
+            '</div>' +
+            '<span class="text-[10px] font-bold text-slate-500 shrink-0">' + c.count + (isHi ? ' प्रश्न' : ' Qs') + '</span>' +
+          '</div>' +
+          '<div class="flex items-center gap-1.5">' +
+            '<button type="button" data-sub-kind="' + c.kind + '" data-sub-key="' + esc(c.key) + '" data-sub-cnt="15" class="sub-q-btn-15 flex-1 py-1.5 px-2 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-[11px] font-extrabold transition cursor-pointer">' + (isHi ? '15 प्रश्न' : '15 Qs') + '</button>' +
+            '<button type="button" data-sub-kind="' + c.kind + '" data-sub-key="' + esc(c.key) + '" data-sub-cnt="25" class="sub-q-btn-25 flex-1 py-1.5 px-2 rounded-lg bg-slate-900 hover:bg-indigo-600 text-white text-[11px] font-extrabold transition cursor-pointer">' + (isHi ? '25 प्रश्न' : '25 Qs') + '</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      grid.querySelectorAll('button[data-sub-key]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          window.startSubSectionTest(
+            btn.getAttribute('data-sub-kind'),
+            btn.getAttribute('data-sub-key'),
+            Number(btn.getAttribute('data-sub-cnt'))
+          );
+        });
+      });
+    };
   })();
   </script>
 </body>
