@@ -95,6 +95,31 @@
     body.dark #top-att-month-label { color: #f8fafc !important; }
     body.dark #top-att-rule-badge { background: #1e293b !important; border-color: #334155 !important; color: #cbd5e1 !important; }
     body.dark #top-att-live-clock { background: #1e1b4b !important; border-color: #6366f1 !important; color: #c7d2fe !important; }
+    body.dark #top-att-days-left { background: #3f1d28 !important; border-color: #9f1239 !important; color: #fda4af !important; }
+    /* === Global Section-by-Section Back Button === */
+    #global-back-btn { transition: all .15s; }
+    body.dark #global-back-btn { background: #1e293b !important; border-color: #334155 !important; color: #f8fafc !important; }
+    body.dark #global-back-btn:hover { background: #334155 !important; }
+    body.dark #tcal-reset-btn { background: #3f1d28 !important; border-color: #9f1239 !important; color: #fda4af !important; }
+    body.dark #tcal-reset-btn:hover { background: #881337 !important; color: #fff !important; }
+    /* === Trend Random & Dynamic Prediction Cards === */
+    body.dark #trend-random-box {
+      background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%) !important;
+      border-color: #4f46e5 !important;
+    }
+    body.dark #trend-random-box .text-slate-900 { color: #f8fafc !important; }
+    body.dark #trend-random-box .text-slate-600 { color: #cbd5e1 !important; }
+    body.dark #pred-dynamic-box {
+      background: linear-gradient(135deg, #2e1065 0%, #0f172a 100%) !important;
+      border-color: #7c3aed !important;
+    }
+    body.dark #pred-dynamic-box .text-slate-900 { color: #f8fafc !important; }
+    body.dark #pred-dynamic-box .text-slate-600 { color: #cbd5e1 !important; }
+    body.dark #pred-preview-chips .pred-chip {
+      background: #1e293b !important;
+      border-color: #475569 !important;
+      color: #e2e8f0 !important;
+    }
     #top-att-pills::-webkit-scrollbar { display: none; }
     /* === Daily All-Subjects First-Open Modal === */
     #top-daily-mix-btn { transition: all .15s; }
@@ -139,7 +164,175 @@
     body.dark #share-score-close-btn { color: #94a3b8 !important; }
     body.dark #share-score-close-btn:hover { background: #1e293b !important; color: #f8fafc !important; }
 
-  </style>
+  
+    /* === Comprehensive Dark Mode Contrast Polish === */
+    /* PYQ Bank Banner Card (renamed to #open-pyq-folder-card-wrap) */
+    body.dark #open-pyq-folder-card-wrap {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 55%, #1e1b4b 100%) !important;
+      border-color: #d97706 !important;
+    }
+    body.dark #open-pyq-folder-card-wrap .text-slate-900,
+    body.dark #open-pyq-folder-card-wrap span.text-slate-900 { color: #f8fafc !important; }
+    body.dark #open-pyq-folder-card-wrap p,
+    body.dark #open-pyq-folder-card-wrap .text-slate-600 { color: #cbd5e1 !important; }
+    body.dark #open-pyq-folder-card-wrap .bg-emerald-100 {
+      background: rgba(16, 185, 129, 0.2) !important;
+      border-color: rgba(52, 211, 153, 0.45) !important;
+      color: #6ee7b7 !important;
+    }
+    body.dark #open-pyq-folder-card {
+      background: #4f46e5 !important;
+      color: #ffffff !important;
+      border: 1px solid #818cf8 !important;
+    }
+    body.dark #open-pyq-folder-card:hover { background: #6366f1 !important; }
+
+    /* Folder Cards & explicit Open buttons */
+    body.dark .folder-card {
+      background: #1e293b !important;
+      border-color: #334155 !important;
+    }
+    body.dark .folder-card:hover { border-color: #6366f1 !important; }
+    body.dark .folder-card .text-slate-900 { color: #f8fafc !important; }
+    body.dark .folder-card .text-slate-500 { color: #cbd5e1 !important; }
+    body.dark .folder-card .bg-emerald-50 {
+      background: rgba(16, 185, 129, 0.18) !important;
+      color: #6ee7b7 !important;
+    }
+    body.dark .folder-card .bg-slate-100 {
+      background: #0f172a !important;
+      color: #94a3b8 !important;
+    }
+    body.dark .open-folder-btn {
+      background: #4f46e5 !important;
+      color: #ffffff !important;
+      border: 1px solid #818cf8 !important;
+    }
+    body.dark .open-folder-btn:hover { background: #6366f1 !important; }
+
+    /* Top Attendance Strip Streak & Controls */
+    body.dark #top-att-streak-btn {
+      background: rgba(245, 158, 11, 0.18) !important;
+      border-color: rgba(251, 191, 36, 0.45) !important;
+      color: #fde68a !important;
+    }
+    body.dark #top-att-streak-btn:hover { background: rgba(245, 158, 11, 0.28) !important; }
+    body.dark #top-att-month-label { color: #f8fafc !important; }
+    body.dark #top-att-rule-badge {
+      background: #0f172a !important;
+      border-color: #334155 !important;
+      color: #cbd5e1 !important;
+    }
+    body.dark #top-daily-mix-btn {
+      background: #312e81 !important;
+      border-color: #818cf8 !important;
+      color: #e0e7ff !important;
+    }
+
+    /* Daily Mix Modal & Share Score Modal Full Contrast */
+    body.dark #daily-mix-modal-card .border-slate-100,
+    body.dark #daily-mix-modal-card .border-t { border-color: #1e293b !important; }
+    body.dark #dmix-date-badge,
+    body.dark #dmix-subj-meta { color: #cbd5e1 !important; }
+    body.dark #dmix-close-btn,
+    body.dark #dmix-later-btn { color: #cbd5e1 !important; }
+    body.dark #dmix-close-btn:hover,
+    body.dark #dmix-later-btn:hover { background: #1e293b !important; color: #f8fafc !important; }
+    body.dark #dmix-start-25 .bg-slate-900 {
+      background: #4f46e5 !important;
+      color: #ffffff !important;
+    }
+    body.dark #daily-mix-modal-card .bg-indigo-50 {
+      background: #312e81 !important;
+      border-color: #6366f1 !important;
+      color: #e0e7ff !important;
+    }
+    body.dark #share-score-modal-card .bg-emerald-50 {
+      background: rgba(16, 185, 129, 0.18) !important;
+      border-color: rgba(52, 211, 153, 0.4) !important;
+      color: #6ee7b7 !important;
+    }
+    body.dark #sh-btn-copy {
+      background: #334155 !important;
+      border: 1px solid #475569 !important;
+      color: #f8fafc !important;
+    }
+    body.dark #sh-btn-native {
+      background: #1e1b4b !important;
+      border-color: #6366f1 !important;
+      color: #e0e7ff !important;
+    }
+
+    /* Target Calendar Inputs, Labels & Day Cells */
+    body.dark #target-calendar-card {
+      background: #1e293b !important;
+      border-color: #334155 !important;
+    }
+    body.dark #target-calendar-card label,
+    body.dark #target-calendar-card .text-slate-500,
+    body.dark #target-calendar-card .text-slate-600 { color: #cbd5e1 !important; }
+    body.dark #target-calendar-card .text-slate-900,
+    body.dark #target-calendar-card .text-slate-800 { color: #f8fafc !important; }
+    body.dark #tcal-exam-name,
+    body.dark #tcal-exam-date,
+    body.dark #tcal-day-note {
+      background: #0f172a !important;
+      border-color: #475569 !important;
+      color: #f8fafc !important;
+      color-scheme: dark;
+    }
+    body.dark #tcal-exam-name::placeholder,
+    body.dark #tcal-day-note::placeholder { color: #64748b !important; }
+    body.dark #tcal-prev-month,
+    body.dark #tcal-next-month,
+    body.dark #tcal-jump-exam {
+      background: #0f172a !important;
+      border-color: #334155 !important;
+      color: #e2e8f0 !important;
+    }
+    body.dark #tcal-grid .tcal-day {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-color: #334155;
+    }
+    body.dark #tcal-grid .tcal-empty { background: transparent !important; border-color: transparent !important; }
+    body.dark #tcal-grid .tcal-today { border-color: #818cf8 !important; color: #e0e7ff !important; }
+    body.dark #tcal-grid .tcal-done { background: #059669 !important; color: #ffffff !important; border-color: #10b981 !important; }
+    body.dark #tcal-grid .tcal-exam { background: #be123c !important; color: #ffffff !important; border-color: #fb7185 !important; }
+
+    /* Test Question Badges & Header Buttons */
+    body.dark #q-number-badge { background: #4f46e5 !important; color: #ffffff !important; }
+    body.dark #q-subject-badge { background: rgba(59, 130, 246, 0.2) !important; color: #93c5fd !important; }
+    body.dark #q-type-badge { background: #0f172a !important; color: #cbd5e1 !important; border: 1px solid #334155; }
+    body.dark #q-difficulty-badge.bg-emerald-50 { background: rgba(16, 185, 129, 0.18) !important; color: #6ee7b7 !important; }
+    body.dark #q-difficulty-badge.bg-amber-50 { background: rgba(245, 158, 11, 0.2) !important; color: #fde68a !important; }
+    body.dark #q-difficulty-badge.bg-rose-50 { background: rgba(244, 63, 94, 0.2) !important; color: #fda4af !important; }
+    body.dark #res-retake-btn { background: #1e293b !important; border-color: #475569 !important; color: #f8fafc !important; }
+    body.dark #res-home-btn { background: #4f46e5 !important; color: #ffffff !important; }
+
+    /* History Cards & Incomplete Badges */
+    body.dark .hist-card .text-slate-900,
+    body.dark .hist-card h3 { color: #f8fafc !important; }
+    body.dark .hist-card .hist-meta,
+    body.dark .hist-card .text-slate-500 { color: #cbd5e1 !important; }
+    body.dark .review-history-btn {
+      background: #312e81 !important;
+      color: #e0e7ff !important;
+    }
+    body.dark .hist-card .bg-amber-50 {
+      background: rgba(245, 158, 11, 0.18) !important;
+      border-color: rgba(251, 191, 36, 0.4) !important;
+      color: #fde68a !important;
+    }
+    body.dark .hist-card .bg-amber-100 {
+      background: rgba(245, 158, 11, 0.22) !important;
+      color: #fde68a !important;
+    }
+    body.dark .hist-card .bg-emerald-100 {
+      background: rgba(16, 185, 129, 0.22) !important;
+      color: #6ee7b7 !important;
+    }
+</style>
   <script>
     // Apply saved dark theme immediately on frame 0 to prevent white/black flash
     try { if (JSON.parse(localStorage.getItem('upsc_dark_v1') || 'false')) document.documentElement.style.backgroundColor = '#0b1120'; } catch (e) {}
@@ -1146,7 +1339,9 @@
   <!-- Top Navigation Bar -->
   <header class="glass-header border-b border-slate-200 sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
-      <button id="nav-home-btn" class="flex items-center gap-2.5 text-left focus:outline-none shrink-0">
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="global-back-btn" onclick="window.goBackOneStep && window.goBackOneStep()" style="display:none;" aria-label="Go Back" title="Back (Previous Section)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 text-xs font-extrabold cursor-pointer shrink-0"><span>←</span><span class="hidden sm:inline">Back</span></button>
+        <button id="nav-home-btn" class="flex items-center gap-2.5 text-left focus:outline-none shrink-0">
         <div class="w-9 h-9 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center shadow-sm shrink-0">
           <i data-lucide="landmark" class="w-5 h-5"></i>
         </div>
@@ -1155,6 +1350,7 @@
           <div id="brand-subtitle" class="text-[11px] font-medium text-slate-500 hidden md:block">Subject Folders &bull; English &amp; हिन्दी</div>
         </div>
       </button>
+      </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2">
         <!-- Bilingual Toggle -->
@@ -1203,6 +1399,7 @@
           <div class="flex items-center gap-2 min-w-0">
             <span id="top-att-month-label" class="text-xs sm:text-sm font-extrabold text-slate-900 tracking-tight">Month Year</span>
             <span id="top-att-live-clock" class="px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-[10px] font-extrabold tabular-nums whitespace-nowrap" title="Live Local Time">🕒 --:--:--</span>
+            <button type="button" id="top-att-days-left" onclick="var c=document.getElementById('target-calendar-card'); if(c&&c.scrollIntoView) c.scrollIntoView({behavior:'smooth',block:'center'});" class="px-2 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-[10px] font-extrabold tabular-nums whitespace-nowrap hover:bg-rose-100 transition cursor-pointer" title="Exam Target Countdown — Click to edit target">🎯 -- days left</button>
             <span id="top-att-rule-badge" class="px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-[10px] font-bold">50+ Qs = Present</span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
@@ -1305,8 +1502,9 @@
             <label for="tcal-exam-date" class="block text-[11px] font-bold text-slate-600 mb-1">Target Exam Date</label>
             <input id="tcal-exam-date" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
-          <div class="sm:col-span-3">
-            <button type="button" id="tcal-save-btn" class="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shadow-sm">Save Target</button>
+          <div class="sm:col-span-3 flex items-center gap-1.5">
+            <button type="button" id="tcal-save-btn" class="flex-1 py-2.5 px-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shadow-sm cursor-pointer">Save</button>
+            <button type="button" id="tcal-reset-btn" class="py-2.5 px-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold transition cursor-pointer" title="Reset Exam Target (Attendance safe rahegi)">Reset</button>
           </div>
         </div>
 
@@ -1554,6 +1752,21 @@
           <select id="pyq-trend-subject-select" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
             <option value="all">Trend: All Subjects Total</option>
           </select>
+        </div>
+
+        <div id="trend-random-box" class="rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50 via-white to-blue-50 p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-extrabold uppercase tracking-wider">
+              <span>📈 Trend Random Practice</span>
+            </div>
+            <h4 class="text-sm sm:text-base font-extrabold text-slate-900">Sirf Trend se Random Questions</h4>
+            <p id="trend-random-meta" class="text-xs text-slate-600">Selected year range aur trending subjects se har baar naye non-repeating questions (exact Year badge ke saath).</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" onclick="window.startTrendRandomTest && window.startTrendRandomTest(10, true)" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold transition shadow-sm cursor-pointer">🔥 10 Top-Yield</button>
+            <button type="button" onclick="window.startTrendRandomTest && window.startTrendRandomTest(15, false)" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition shadow-sm cursor-pointer">🎲 15 Trend Qs</button>
+            <button type="button" onclick="window.startTrendRandomTest && window.startTrendRandomTest(25, false)" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition shadow-sm cursor-pointer">🎲 25 Trend Qs</button>
+          </div>
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -2051,6 +2264,24 @@
 
     <!-- ==================== VIEW: 2027 PREDICTION LAB ==================== -->
     <section id="view-predict" class="hidden animate-fade-in space-y-5">
+      <div id="pred-dynamic-box" class="rounded-2xl border border-violet-200 bg-gradient-to-r from-violet-50 via-white to-fuchsia-50 p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 text-[10px] font-extrabold uppercase tracking-wider">
+              <span>🔮 Always Changing Forecast</span>
+            </div>
+            <h4 class="text-sm sm:text-base font-extrabold text-slate-900">Dynamic Future Prediction Questions</h4>
+            <p class="text-xs text-slate-600">Har baar click karne par bilkul naye predicted questions + recent high-yield trend PYQs (2018–2026) ka fresh random mix.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" id="pred-refresh-preview-btn" onclick="window.refreshPredictionPreview && window.refreshPredictionPreview()" class="px-3 py-2 rounded-xl bg-white hover:bg-violet-50 border border-violet-200 text-violet-800 text-xs font-extrabold transition cursor-pointer">🔄 Change Set</button>
+            <button type="button" onclick="window.startDynamicPredictionTest && window.startDynamicPredictionTest(15)" class="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold transition shadow-sm cursor-pointer">🔮 15 Predict Qs</button>
+            <button type="button" onclick="window.startDynamicPredictionTest && window.startDynamicPredictionTest(25)" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition shadow-sm cursor-pointer">🔮 25 Predict Qs</button>
+          </div>
+        </div>
+        <div id="pred-preview-chips" class="flex flex-wrap items-center gap-2"></div>
+      </div>
+
       <div class="pred-surface bg-white rounded-2xl border border-violet-200/80 shadow-sm p-5 sm:p-6">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="space-y-2">
@@ -4204,7 +4435,7 @@
       const pyqBanner = $('home-pyq-banner');
       if (pyqBanner) {
         pyqBanner.innerHTML = `
-          <button id="open-pyq-folder-card" class="w-full text-left rounded-2xl border-2 border-amber-300/80 bg-gradient-to-r from-amber-50 via-white to-indigo-50/70 hover:border-amber-400 hover:shadow-md p-5 sm:p-6 shadow-sm transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div id="open-pyq-folder-card-wrap" class="w-full text-left rounded-2xl border-2 border-amber-300/80 bg-gradient-to-r from-amber-50 via-white to-indigo-50/70 p-5 sm:p-6 shadow-sm transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-start sm:items-center gap-4">
               <div class="w-12 h-12 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center shrink-0 shadow-sm">
                 <i data-lucide="archive" class="w-6 h-6"></i>
@@ -4221,11 +4452,11 @@
                 </p>
               </div>
             </div>
-            <div class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold shrink-0 self-start sm:self-center">
+            <button type="button" id="open-pyq-folder-card" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold shrink-0 self-start sm:self-center cursor-pointer transition">
               <span>${state.lang === 'hi' ? 'PYQ खोलें' : 'Open PYQs'}</span>
               <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </div>
-          </button>
+            </button>
+          </div>
         `;
         $('open-pyq-folder-card').addEventListener('click', () => {
           state.activeFolderId = 'pyq';
@@ -4241,7 +4472,7 @@
         const qCount = suitesInFolder.reduce((acc, s) => acc + s.questionIds.length, 0);
         const hasTests = suitesInFolder.length > 0;
         return `
-          <button data-open-folder="${f.id}" class="folder-card text-left bg-white rounded-2xl border border-slate-200 hover:border-indigo-400 hover:shadow-md p-5 shadow-sm transition flex flex-col justify-between gap-4">
+          <div class="folder-card text-left bg-white rounded-2xl border border-slate-200 hover:border-indigo-300 p-5 shadow-sm transition flex flex-col justify-between gap-4">
             <div class="flex items-start justify-between gap-2 w-full">
               <div class="w-11 h-11 rounded-xl border ${f.color} flex items-center justify-center shrink-0">
                 <i data-lucide="${f.icon}" class="w-5 h-5"></i>
@@ -4258,11 +4489,17 @@
                   : (state.lang === 'hi' ? 'खाली फ़ोल्डर • PDF जोड़ें' : 'Empty folder • Add PDF')}
               </div>
             </div>
-          </button>
+            <div class="pt-1 flex justify-end w-full">
+              <button type="button" data-open-folder="${f.id}" class="open-folder-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition cursor-pointer">
+                <span>${state.lang === 'hi' ? 'खोलें' : 'Open'}</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
         `;
       }).join('');
 
-      grid.querySelectorAll('.folder-card').forEach(btn => {
+      grid.querySelectorAll('button[data-open-folder]').forEach(btn => {
         btn.addEventListener('click', () => {
           state.activeFolderId = btn.dataset.openFolder;
           state.activeYearFilter = 'all';
@@ -7084,6 +7321,13 @@ Explanation: The MPC is a 6-member statutory body chaired by the RBI Governor th
 
     function launchPredSuite(ids, title, subtitle, isCsat, mode) {
       if (!ids || !ids.length) { showToast('No predicted questions found for this selection.'); return; }
+      ids = ids.slice();
+      for (let _si = ids.length - 1; _si > 0; _si--) {
+        let _r = Math.random();
+        try { if (typeof crypto !== 'undefined' && crypto.getRandomValues) { const _b = new Uint32Array(1); crypto.getRandomValues(_b); _r = _b[0] / 4294967296; } } catch (_e) {}
+        const _sj = Math.floor(_r * (_si + 1));
+        const _tmp = ids[_si]; ids[_si] = ids[_sj]; ids[_sj] = _tmp;
+      }
       const suiteId = 'temp-pred27-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
       const durationMin = isCsat ? Math.max(12, Math.round(ids.length * 1.5)) : Math.max(6, Math.round(ids.length * 1.2));
       pyqState.tempSuites[suiteId] = {
@@ -9261,6 +9505,26 @@ Explanation: The MPC is a 6-member statutory body chaired by the RBI Governor th
       var attDaysInMonth = new Date(attYear, attMonth + 1, 0).getDate();
       var todayDayNum = today.getDate();
       if (topMonthLbl) topMonthLbl.textContent = '📅 ' + MONTHS[attMonth] + ' ' + attYear;
+      var topDaysLeftEl = document.getElementById('top-att-days-left');
+      if (topDaysLeftEl) {
+        if (tExam) {
+          var _dl = Math.ceil((tExam.getTime() - tNow.getTime()) / 86400000);
+          var _exName = String(cal.examName || 'Target').trim();
+          if (_dl > 0) {
+            topDaysLeftEl.textContent = '🎯 ' + _dl + ' days left';
+            topDaysLeftEl.title = _exName + ' (' + cal.examDate + ') — Click to edit';
+          } else if (_dl === 0) {
+            topDaysLeftEl.textContent = '🎯 Exam Day!';
+            topDaysLeftEl.title = _exName + ' is Today!';
+          } else {
+            topDaysLeftEl.textContent = '🎯 Target passed';
+            topDaysLeftEl.title = _exName + ' (' + cal.examDate + ') — Click to update';
+          }
+        } else {
+          topDaysLeftEl.textContent = '🎯 Set target';
+          topDaysLeftEl.title = 'Click to set exam target date';
+        }
+      }
       if (topPills) {
         var dayChars = ['S','M','T','W','T','F','S'];
         var pillsHtml = [];
@@ -9344,6 +9608,19 @@ Explanation: The MPC is a 6-member statutory body chaired by the RBI Governor th
 
     function bindTargetCalendar() {
       var saveBtn = document.getElementById('tcal-save-btn');
+      var resetBtn = document.getElementById('tcal-reset-btn');
+      if (resetBtn) resetBtn.addEventListener('click', function() {
+        cal.examName = '';
+        cal.examDate = '';
+        cal.startDate = isoToday();
+        saveCal(cal);
+        var nEl = document.getElementById('tcal-exam-name');
+        var dEl = document.getElementById('tcal-exam-date');
+        if (nEl) nEl.value = '';
+        if (dEl) dEl.value = '';
+        renderTargetCalendar();
+        if (typeof showToast === 'function') showToast('Target reset! Attendance & streak safe hain.');
+      });
       var prevBtn = document.getElementById('tcal-prev-month');
       var nextBtn = document.getElementById('tcal-next-month');
       var jumpBtn = document.getElementById('tcal-jump-exam');
@@ -10206,6 +10483,403 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindShareScoreModal);
     else bindShareScoreModal();
+  })();
+  </script>
+
+  <script>
+  (function() {
+    window._navStack = [];
+    var _isGoingBack = false;
+    var _navReady = false;
+
+    function updateBackBtn() {
+      var btn = document.getElementById('global-back-btn');
+      if (!btn) return;
+      var cur = (typeof state !== 'undefined' && state.currentView) ? state.currentView : 'home';
+      var show = (cur !== 'home') || window._navStack.length > 0;
+      btn.style.display = show ? 'inline-flex' : 'none';
+    }
+
+    function isVisibleModal(id) {
+      var el = document.getElementById(id);
+      if (!el) return false;
+      if (el.classList && el.classList.contains('hidden')) return false;
+      var disp = el.style ? el.style.display : '';
+      return disp === 'flex' || disp === 'block';
+    }
+
+    function closeTopOpenModal() {
+      if (isVisibleModal('share-score-modal-overlay')) {
+        if (typeof window.closeShareScoreModal === 'function') window.closeShareScoreModal();
+        else document.getElementById('share-score-modal-overlay').style.display = 'none';
+        return true;
+      }
+      if (isVisibleModal('daily-mix-modal-overlay')) {
+        if (typeof window.closeDailyMixModal === 'function') window.closeDailyMixModal(true);
+        else document.getElementById('daily-mix-modal-overlay').style.display = 'none';
+        return true;
+      }
+      if (isVisibleModal('auth-modal-overlay')) {
+        if (typeof closeAuthModal === 'function') closeAuthModal();
+        else document.getElementById('auth-modal-overlay').style.display = 'none';
+        return true;
+      }
+      if (isVisibleModal('modal-overlay')) {
+        var cBtn = document.getElementById('modal-cancel-btn');
+        if (cBtn && typeof cBtn.click === 'function') cBtn.click();
+        else document.getElementById('modal-overlay').classList.add('hidden');
+        return true;
+      }
+      return false;
+    }
+
+    window.goBackOneStep = function() {
+      // 1) First close any open modal without leaving the section
+      if (closeTopOpenModal()) return true;
+
+      // 2) Step back exactly one section from the navigation stack
+      if (window._navStack.length > 0) {
+        var prev = window._navStack.pop();
+        _isGoingBack = true;
+        try {
+          if (typeof state !== 'undefined' && prev.folderId && prev.view === 'folder') {
+            state.activeFolderId = prev.folderId;
+            if (typeof openFolderView === 'function') {
+              openFolderView(prev.folderId);
+            } else if (typeof switchView === 'function') {
+              switchView('folder');
+            }
+          } else if (typeof switchView === 'function') {
+            switchView(prev.view || 'home');
+          }
+        } finally {
+          _isGoingBack = false;
+          updateBackBtn();
+        }
+        return true;
+      }
+
+      // 3) Fallback: if not on home, step back to home
+      var cur = (typeof state !== 'undefined' && state.currentView) ? state.currentView : 'home';
+      if (cur !== 'home' && typeof switchView === 'function') {
+        _isGoingBack = true;
+        try { switchView('home'); } finally { _isGoingBack = false; updateBackBtn(); }
+        return true;
+      }
+      return false;
+    };
+
+    function hookNavigation() {
+      if (_navReady) return;
+      _navReady = true;
+
+      if (typeof window.switchView === 'function' && !window.switchView._backWrapped) {
+        var origSwitch = window.switchView;
+        var wrapped = function(viewName) {
+          var prevView = (typeof state !== 'undefined' && state.currentView) ? state.currentView : 'home';
+          var prevFolder = (typeof state !== 'undefined' && state.activeFolderId) ? state.activeFolderId : null;
+          if (!_isGoingBack && viewName && viewName !== prevView) {
+            if (viewName === 'home') {
+              // Stepping explicitly to Home via nav keeps a single home reset
+              window._navStack = [];
+            } else {
+              var last = window._navStack[window._navStack.length - 1];
+              if (!last || last.view !== prevView || last.folderId !== prevFolder) {
+                window._navStack.push({ view: prevView, folderId: prevFolder });
+                if (window._navStack.length > 25) window._navStack.shift();
+              }
+            }
+            try {
+              if (window.history && typeof window.history.pushState === 'function') {
+                window.history.pushState({ prelimsView: viewName, depth: window._navStack.length }, '');
+              }
+            } catch (e) {}
+          }
+          var res = origSwitch.apply(this, arguments);
+          updateBackBtn();
+          return res;
+        };
+        wrapped._backWrapped = true;
+        window.switchView = wrapped;
+        if (typeof switchView !== 'undefined') switchView = wrapped;
+      }
+
+      // Strict click-origin guard: prevent stray background/card taps from launching tests
+      if (typeof window.startTest === 'function' && !window.startTest._clickGuarded) {
+        var origStart = window.startTest;
+        var guarded = function() {
+          try {
+            var ev = window.event;
+            if (ev && ev.type === 'click' && ev.target && ev.target.closest) {
+              var isControl = ev.target.closest('button, a, [role="button"], input, select');
+              if (!isControl) {
+                return;
+              }
+            }
+          } catch (e) {}
+          return origStart.apply(this, arguments);
+        };
+        guarded._clickGuarded = true;
+        window.startTest = guarded;
+        if (typeof startTest !== 'undefined') startTest = guarded;
+      }
+
+      // Hook browser / Android hardware Back button
+      window.addEventListener('popstate', function() {
+        var moved = window.goBackOneStep();
+        if (moved && window.history && typeof window.history.pushState === 'function') {
+          try {
+            var cur = (typeof state !== 'undefined' && state.currentView) ? state.currentView : 'home';
+            if (cur !== 'home' || window._navStack.length > 0) {
+              window.history.pushState({ prelimsView: cur, depth: window._navStack.length }, '');
+            }
+          } catch (e) {}
+        }
+      });
+
+      // Seed initial history entry so hardware Back stays inside the app
+      try {
+        if (window.history && typeof window.history.replaceState === 'function') {
+          window.history.replaceState({ prelimsView: 'home', depth: 0 }, '');
+        }
+      } catch (e) {}
+
+      updateBackBtn();
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hookNavigation);
+    else hookNavigation();
+  })();
+  </script>
+
+  <script>
+  (function() {
+    var TREND_SEEN_KEY = 'prelimslab_trend_seen_v1';
+    var PRED_SEEN_KEY = 'prelimslab_pred_seen_v1';
+
+    function lsGet(k) {
+      try { return (typeof _safeLSGet === 'function') ? _safeLSGet(k) : (window.localStorage ? localStorage.getItem(k) : null); }
+      catch (e) { return null; }
+    }
+    function lsSet(k, v) {
+      try { if (typeof _safeLSSet === 'function') _safeLSSet(k, v); else if (window.localStorage) localStorage.setItem(k, v); }
+      catch (e) {}
+    }
+    function loadSeenMap(key) {
+      try {
+        var raw = lsGet(key);
+        var arr = raw ? JSON.parse(raw) : [];
+        var map = {};
+        if (Array.isArray(arr)) arr.forEach(function(id) { map[id] = true; });
+        return map;
+      } catch (e) { return {}; }
+    }
+    function saveSeen(key, newIds, maxLen) {
+      try {
+        var raw = lsGet(key);
+        var arr = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(arr)) arr = [];
+        var map = {};
+        arr.forEach(function(id) { map[id] = true; });
+        newIds.forEach(function(id) { if (!map[id]) { map[id] = true; arr.push(id); } });
+        if (arr.length > maxLen) arr = arr.slice(arr.length - maxLen);
+        lsSet(key, JSON.stringify(arr));
+      } catch (e) {}
+    }
+    function randFloat() {
+      try {
+        if (typeof crypto !== 'undefined' && crypto && typeof crypto.getRandomValues === 'function') {
+          var b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] / 4294967296;
+        }
+      } catch (e) {}
+      return Math.random();
+    }
+    function shuffle(arr) {
+      for (var i = arr.length - 1; i > 0; i--) {
+        var j = Math.floor(randFloat() * (i + 1));
+        var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+      }
+      return arr;
+    }
+
+    function inAnalysisRange(year, rangeKey) {
+      if (!rangeKey || rangeKey === 'all') return true;
+      if (rangeKey === '2020-2026') return year >= 2020 && year <= 2026;
+      if (rangeKey === '2013-2026') return year >= 2013 && year <= 2026;
+      if (rangeKey === '1995-2012') return year >= 1995 && year <= 2012;
+      return true;
+    }
+
+    // 1) Launch random questions strictly from active Trend Analysis filter / top-yield subjects
+    window.startTrendRandomTest = function(count, topYieldOnly) {
+      var n = Math.max(5, Math.min(50, Number(count) || 15));
+      if (typeof SECTION_PYQ_DATA !== 'object' || !SECTION_PYQ_DATA || !Array.isArray(SECTION_PYQ_DATA.items)) {
+        if (typeof showToast === 'function') showToast('PYQ Trend data not loaded.');
+        return;
+      }
+      var rk = (typeof pyqState === 'object' && pyqState && pyqState.analysisRange) ? pyqState.analysisRange : 'all';
+      var selEl = document.getElementById('pyq-trend-subject-select');
+      var selSubj = (selEl && selEl.value && selEl.value !== 'all') ? selEl.value : 'all';
+
+      var items = SECTION_PYQ_DATA.items;
+      var subjects = SECTION_PYQ_DATA.subjects || [];
+      var countsBySubj = {};
+      var pool = [];
+
+      for (var i = 0; i < items.length; i++) {
+        var r = items[i];
+        if (!r || !Array.isArray(r[5]) || r[5].length < 4) continue;
+        if (typeof r[6] !== 'number' || r[6] < 0 || r[6] > 3) continue;
+        if (!inAnalysisRange(r[0], rk)) continue;
+        var sName = subjects[r[2]] || 'General Studies';
+        countsBySubj[sName] = (countsBySubj[sName] || 0) + 1;
+        pool.push({ id: 'secpyq-' + i, subj: sName, year: r[0] });
+      }
+
+      var allowedSubjs = null;
+      if (topYieldOnly) {
+        var sorted = Object.keys(countsBySubj).sort(function(a, b) { return countsBySubj[b] - countsBySubj[a]; });
+        allowedSubjs = {};
+        sorted.slice(0, 3).forEach(function(s) { allowedSubjs[s] = true; });
+      } else if (selSubj !== 'all') {
+        allowedSubjs = {};
+        allowedSubjs[selSubj] = true;
+      }
+
+      if (allowedSubjs) {
+        pool = pool.filter(function(x) { return !!allowedSubjs[x.subj]; });
+      }
+      if (!pool.length) {
+        if (typeof showToast === 'function') showToast('Is trend filter me questions nahi mile.');
+        return;
+      }
+
+      var seen = loadSeenMap(TREND_SEEN_KEY);
+      var unseenPool = pool.filter(function(x) { return !seen[x.id]; });
+      if (unseenPool.length < n) {
+        lsSet(TREND_SEEN_KEY, '[]');
+        unseenPool = pool.slice();
+      }
+      shuffle(unseenPool);
+      var picked = unseenPool.slice(0, n);
+      var qIds = picked.map(function(x) { return x.id; });
+      saveSeen(TREND_SEEN_KEY, qIds, 3500);
+      qIds.forEach(function(id) { if (typeof getQuestionById === 'function') getQuestionById(id); });
+
+      var labelScope = topYieldOnly ? 'Top-3 Yield Subjects' : (selSubj !== 'all' ? selSubj : 'All Trend Subjects');
+      var suiteId = 'temp-trend-' + Date.now() + '-' + Math.floor(randFloat() * 10000);
+      pyqState.tempSuites[suiteId] = {
+        id: suiteId,
+        folderId: 'pyq',
+        isPyq: true,
+        isTrendMix: true,
+        title: (topYieldOnly ? 'Top-Yield Trend Mix' : 'Trend Random Mix') + ' (' + qIds.length + ' Qs)',
+        subtitle: (rk === 'all' ? '1995–2026' : rk) + ' · ' + labelScope + ' · Random Non-Repeating',
+        durationMin: Math.max(10, Math.round(qIds.length * 1.2)),
+        questionIds: qIds,
+        subjects: [labelScope]
+      };
+      if (typeof startTest === 'function') {
+        startTest(suiteId, (typeof state !== 'undefined' && state.selectedMode) ? state.selectedMode : 'exam');
+        if (typeof syncActiveTestToHistory === 'function') syncActiveTestToHistory('in_progress');
+      }
+    };
+
+    // 2) Dynamic always-changing Future Prediction Questions mix (predicted 2027 + fresh high-yield trend PYQs)
+    function buildDynamicPredPool(count) {
+      var seen = loadSeenMap(PRED_SEEN_KEY);
+      var predList = [];
+      if (typeof PRED_2027_DATA === 'object' && PRED_2027_DATA && Array.isArray(PRED_2027_DATA.questions)) {
+        PRED_2027_DATA.questions.forEach(function(q) {
+          if (q && q.id && q.subj !== 'csat') predList.push({ id: q.id, label: q.topic || '2027 Forecast', tag: q.tag || 'Forecast', isForecast: true });
+        });
+      }
+      var trendList = [];
+      if (typeof SECTION_PYQ_DATA === 'object' && SECTION_PYQ_DATA && Array.isArray(SECTION_PYQ_DATA.items)) {
+        var items = SECTION_PYQ_DATA.items;
+        var subjects = SECTION_PYQ_DATA.subjects || [];
+        for (var i = 0; i < items.length; i++) {
+          var r = items[i];
+          if (!r || !Array.isArray(r[5]) || r[5].length < 4) continue;
+          if (typeof r[6] !== 'number' || r[6] < 0 || r[6] > 3) continue;
+          if (r[0] >= 2018) {
+            trendList.push({ id: 'secpyq-' + i, label: (subjects[r[2]] || 'GS') + ' (' + r[0] + ')', tag: 'Trend ' + r[0], isForecast: false });
+          }
+        }
+      }
+
+      var unseenPred = predList.filter(function(x) { return !seen[x.id]; });
+      var unseenTrend = trendList.filter(function(x) { return !seen[x.id]; });
+      if (unseenPred.length + unseenTrend.length < count) {
+        lsSet(PRED_SEEN_KEY, '[]');
+        unseenPred = predList.slice();
+        unseenTrend = trendList.slice();
+      }
+      shuffle(unseenPred);
+      shuffle(unseenTrend);
+
+      var wantPred = Math.min(unseenPred.length, Math.max(4, Math.round(count * 0.5)));
+      var picked = unseenPred.slice(0, wantPred);
+      var rem = count - picked.length;
+      picked = picked.concat(unseenTrend.slice(0, rem));
+      if (picked.length < count) {
+        picked = picked.concat(unseenPred.slice(wantPred, wantPred + (count - picked.length)));
+      }
+      shuffle(picked);
+      return picked.slice(0, count);
+    }
+
+    var _latestPredPreview = [];
+
+    window.refreshPredictionPreview = function() {
+      _latestPredPreview = buildDynamicPredPool(15);
+      var wrap = document.getElementById('pred-preview-chips');
+      if (!wrap) return;
+      var chips = _latestPredPreview.slice(0, 4).map(function(item) {
+        return '<span class="pred-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-violet-200 text-[11px] font-bold text-slate-700 shadow-sm">' +
+          '<span class="text-violet-600">' + (item.isForecast ? '🔮' : '📈') + '</span>' +
+          '<span>' + String(item.label).replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</span>' +
+        '</span>';
+      });
+      wrap.innerHTML = chips.join('');
+    };
+
+    window.startDynamicPredictionTest = function(count) {
+      var n = (Number(count) === 25) ? 25 : 15;
+      var picked = buildDynamicPredPool(n);
+      if (!picked.length) {
+        if (typeof showToast === 'function') showToast('Prediction pool empty.');
+        return;
+      }
+      var qIds = picked.map(function(x) { return x.id; });
+      saveSeen(PRED_SEEN_KEY, qIds, 2500);
+      qIds.forEach(function(id) { if (typeof getQuestionById === 'function') getQuestionById(id); });
+
+      var suiteId = 'temp-preddyn-' + Date.now() + '-' + Math.floor(randFloat() * 10000);
+      pyqState.tempSuites[suiteId] = {
+        id: suiteId,
+        folderId: 'predict',
+        isPyq: false,
+        isPrediction: true,
+        title: 'Dynamic 2027 Prediction Mix (' + qIds.length + ' Qs)',
+        subtitle: 'Fresh Changing Forecast + High-Yield Trend PYQs (2018–2026)',
+        durationMin: Math.max(12, Math.round(qIds.length * 1.2)),
+        questionIds: qIds,
+        subjects: ['Future Prediction']
+      };
+      if (typeof startTest === 'function') {
+        startTest(suiteId, (typeof state !== 'undefined' && state.selectedMode) ? state.selectedMode : 'exam');
+        if (typeof syncActiveTestToHistory === 'function') syncActiveTestToHistory('in_progress');
+      }
+      // Rotate preview chips immediately for next visit
+      setTimeout(window.refreshPredictionPreview, 250);
+    };
+
+    function initTrendPredExtras() {
+      window.refreshPredictionPreview();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initTrendPredExtras);
+    else initTrendPredExtras();
   })();
   </script>
 </body>
