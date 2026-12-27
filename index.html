@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="prelimslab-version" content="2026.12.26-zero-key-prompts" />
   <title>PrelimsLab.in — Folder-wise UPSC Mock Tests (English &amp; हिन्दी)</title>
   <!-- Critical anti-FOUC / zero black-box flash CSS loaded BEFORE any external script -->
@@ -331,6 +331,32 @@
     body.dark .hist-card .bg-emerald-100 {
       background: rgba(16, 185, 129, 0.22) !important;
       color: #6ee7b7 !important;
+    }
+
+    /* === Mobile + Desktop Web Responsive Hardening === */
+    html, body { max-width: 100%; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+    button, a, select, input { touch-action: manipulation; }
+    header.glass-header > div {
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-left: max(0.75rem, env(safe-area-inset-left));
+      padding-right: max(0.75rem, env(safe-area-inset-right));
+    }
+    header.glass-header > div::-webkit-scrollbar { display: none; }
+    #top-att-pills, #quick-q-jump-scroll { -webkit-overflow-scrolling: touch; }
+    #daily-mix-modal-card,
+    #share-score-modal-card,
+    #auth-modal-card,
+    #modal-card {
+      max-height: 90vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    @media (max-width: 639px) {
+      header.glass-header .h-16 { height: 3.6rem; }
+      #trend-random-box button,
+      #pred-dynamic-box button { flex: 1 1 auto; text-align: center; justify-content: center; }
     }
 </style>
   <script>
@@ -1400,7 +1426,7 @@
             <span id="top-att-month-label" class="text-xs sm:text-sm font-extrabold text-slate-900 tracking-tight">Month Year</span>
             <span id="top-att-live-clock" class="px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-[10px] font-extrabold tabular-nums whitespace-nowrap" title="Live Local Time">🕒 --:--:--</span>
             <button type="button" id="top-att-days-left" onclick="var c=document.getElementById('target-calendar-card'); if(c&&c.scrollIntoView) c.scrollIntoView({behavior:'smooth',block:'center'});" class="px-2 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-[10px] font-extrabold tabular-nums whitespace-nowrap hover:bg-rose-100 transition cursor-pointer" title="Exam Target Countdown — Click to edit target">🎯 -- days left</button>
-            <span id="top-att-rule-badge" class="px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-[10px] font-bold">50+ Qs = Present</span>
+            <span id="top-att-rule-badge" class="px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-[10px] font-bold">50+ Qs</span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button type="button" id="top-daily-mix-btn" onclick="window.openDailyMixModal && window.openDailyMixModal()" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-[11px] font-extrabold hover:bg-indigo-100 transition cursor-pointer" title="Daily Random PYQ Mix (Separate from Attendance)">
@@ -1423,9 +1449,7 @@
           <h1 id="hero-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
             Subject-Wise Folders for Your Own Mock Tests
           </h1>
-          <p id="hero-desc" class="text-sm text-slate-300 leading-relaxed">
-            No pre-added AI questions — only your uploaded tests, organized cleanly by subject in both English and Hindi. Open any folder or import a new PDF anytime.
-          </p>
+          <p id="hero-desc" class="hidden"></p>
           <div class="flex flex-wrap items-center gap-2.5 pt-2">
             <button id="hero-open-pyq" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm shadow transition">
               <i data-lucide="archive" class="w-4 h-4"></i>
@@ -1759,13 +1783,13 @@
             <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-extrabold uppercase tracking-wider">
               <span>📈 Trend Random Practice</span>
             </div>
-            <h4 class="text-sm sm:text-base font-extrabold text-slate-900">Sirf Trend se Random Questions</h4>
-            <p id="trend-random-meta" class="text-xs text-slate-600">Selected year range aur trending subjects se har baar naye non-repeating questions (exact Year badge ke saath).</p>
+            <h4 class="text-sm sm:text-base font-extrabold text-slate-900">Trend Random Questions</h4>
+            
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <button type="button" onclick="window.startTrendRandomTest && window.startTrendRandomTest(10, true)" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold transition shadow-sm cursor-pointer">🔥 10 Top-Yield</button>
-            <button type="button" onclick="window.startTrendRandomTest && window.startTrendRandomTest(15, false)" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition shadow-sm cursor-pointer">🎲 15 Trend Qs</button>
-            <button type="button" onclick="window.startTrendRandomTest && window.startTrendRandomTest(25, false)" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition shadow-sm cursor-pointer">🎲 25 Trend Qs</button>
+            <button type="button" onclick="window.startTrendRandomTest && window.startTrendRandomTest(15, false)" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition shadow-sm cursor-pointer">🎲 15 Qs</button>
+            <button type="button" onclick="window.startTrendRandomTest && window.startTrendRandomTest(25, false)" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition shadow-sm cursor-pointer">🎲 25 Qs</button>
           </div>
         </div>
 
@@ -2270,13 +2294,13 @@
             <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 text-[10px] font-extrabold uppercase tracking-wider">
               <span>🔮 Always Changing Forecast</span>
             </div>
-            <h4 class="text-sm sm:text-base font-extrabold text-slate-900">Dynamic Future Prediction Questions</h4>
-            <p class="text-xs text-slate-600">Har baar click karne par bilkul naye predicted questions + recent high-yield trend PYQs (2018–2026) ka fresh random mix.</p>
+            <h4 class="text-sm sm:text-base font-extrabold text-slate-900">Future Prediction Questions</h4>
+            
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button type="button" id="pred-refresh-preview-btn" onclick="window.refreshPredictionPreview && window.refreshPredictionPreview()" class="px-3 py-2 rounded-xl bg-white hover:bg-violet-50 border border-violet-200 text-violet-800 text-xs font-extrabold transition cursor-pointer">🔄 Change Set</button>
-            <button type="button" onclick="window.startDynamicPredictionTest && window.startDynamicPredictionTest(15)" class="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold transition shadow-sm cursor-pointer">🔮 15 Predict Qs</button>
-            <button type="button" onclick="window.startDynamicPredictionTest && window.startDynamicPredictionTest(25)" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition shadow-sm cursor-pointer">🔮 25 Predict Qs</button>
+            <button type="button" id="pred-refresh-preview-btn" onclick="window.refreshPredictionPreview && window.refreshPredictionPreview()" class="px-3 py-2 rounded-xl bg-white hover:bg-violet-50 border border-violet-200 text-violet-800 text-xs font-extrabold transition cursor-pointer">🔄 Change</button>
+            <button type="button" onclick="window.startDynamicPredictionTest && window.startDynamicPredictionTest(15)" class="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold transition shadow-sm cursor-pointer">🔮 15 Qs</button>
+            <button type="button" onclick="window.startDynamicPredictionTest && window.startDynamicPredictionTest(25)" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition shadow-sm cursor-pointer">🔮 25 Qs</button>
           </div>
         </div>
         <div id="pred-preview-chips" class="flex flex-wrap items-center gap-2"></div>
@@ -4332,6 +4356,8 @@
       if (state.currentView === 'test') renderQuestion();
       if (state.currentView === 'results' && state.lastResult) renderSolutionsList(state.lastResult);
       if (state.currentView === 'bookmarks') renderBookmarks();
+      if (state.currentView === 'history' && typeof renderHistory === 'function') renderHistory();
+      if (typeof window.syncAllLanguageUI === 'function') window.syncAllLanguageUI(lang);
       if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
     }
 
@@ -4447,8 +4473,8 @@
                 </div>
                 <p class="text-xs sm:text-sm text-slate-600">
                   ${state.lang === 'hi'
-                    ? `10 विषय • 159 सब-टॉपिक • वर्ष-वार ट्रेंड चार्ट्स + हाई-यील्ड वेटेज विश्लेषण + CSAT टेस्ट (${pyqSuites.length} ऑफिशियल पेपर)`
-                    : `32 Year-by-Year Full Papers (1995–2026) • 10 Subjects • 159 Subtopics • Trends &amp; Weightage Analysis + CSAT (${pyqSuites.length} official papers)`}
+                    ? `1995–2026 • 10 विषय • CSAT (${pyqSuites.length} पेपर)`
+                    : `1995–2026 • 10 Subjects • CSAT (${pyqSuites.length} papers)`}
                 </p>
               </div>
             </div>
@@ -9604,6 +9630,7 @@ Explanation: The MPC is a 6-member statutory body chaired by the RBI Governor th
           ? 'px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-[10px] font-bold transition'
           : 'px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold transition';
       }
+      if (typeof window.syncAllLanguageUI === 'function') window.syncAllLanguageUI((typeof state !== 'undefined' && state.lang) ? state.lang : 'en');
     }
 
     function bindTargetCalendar() {
@@ -9715,13 +9742,13 @@ Explanation: The MPC is a 6-member statutory body chaired by the RBI Governor th
 
       if (isDaily) {
         if (typeof showToast === 'function') {
-          showToast('Daily Test complete! (Attendance sirf 50+ Qs full test par count hoti hai)');
+          showToast('Daily Test done');
         }
         return false;
       }
       if (qCnt < 50) {
         if (typeof showToast === 'function') {
-          showToast('Test complete (' + qCnt + ' Qs) — Attendance ke liye 50+ Qs ka test complete karein.');
+          showToast('Done (' + qCnt + ' Qs) • 50+ Qs = Present');
         }
         return false;
       }
@@ -9792,10 +9819,8 @@ Explanation: The MPC is a 6-member statutory body chaired by the RBI Governor th
           <span>⚡ Daily Test</span>
           <span id="dmix-date-badge">Today</span>
         </div>
-        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">Aaj ka All-Subjects Test</h3>
-        <p class="dmix-sub text-xs sm:text-[13px] text-slate-600 mt-1">
-          Roz naye random subjects aur random PYQ questions (har question ke saath uska Year bhi). Yeh <span class="font-bold text-indigo-600">alag Daily Practice hai</span> — Attendance sirf <strong>50+ Qs</strong> test complete hone par count hogi.
-        </p>
+        <h3 class="text-lg font-extrabold text-slate-900 leading-tight">Daily Random Test</h3>
+
       </div>
 
       <div id="dmix-mode-wrap" class="mt-4 p-1 rounded-xl bg-slate-100 flex items-center gap-1">
@@ -9806,8 +9831,8 @@ Explanation: The MPC is a 6-member statutory body chaired by the RBI Governor th
       <div class="mt-3.5 space-y-2.5">
         <button type="button" id="dmix-start-15" class="dmix-opt-card">
           <div>
-            <div class="dmix-opt-title text-sm sm:text-[15px] font-extrabold text-slate-900">15 Questions • All Subjects</div>
-            <div class="dmix-opt-meta text-[11px] font-semibold text-slate-500 mt-0.5">Quick Daily Warmup • ~18 min • Mixed Subjects</div>
+            <div class="dmix-opt-title text-sm font-extrabold text-slate-900">15 Questions</div>
+            <div class="dmix-opt-meta text-[11px] font-semibold text-slate-500 mt-0.5">~18 min</div>
           </div>
           <span class="shrink-0 px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold shadow-sm">Start →</span>
         </button>
@@ -9815,18 +9840,18 @@ Explanation: The MPC is a 6-member statutory body chaired by the RBI Governor th
         <button type="button" id="dmix-start-25" class="dmix-opt-card dmix-featured">
           <div>
             <div class="dmix-opt-title text-sm sm:text-[15px] font-extrabold text-slate-900 flex items-center gap-1.5">
-              <span>25 Questions • All Subjects</span>
+              <span>25 Questions</span>
               <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9px] font-extrabold uppercase">Best</span>
             </div>
-            <div class="dmix-opt-meta text-[11px] font-semibold text-slate-600 mt-0.5">Full Daily Sprint • ~30 min • All Subjects Covered</div>
+            <div class="dmix-opt-meta text-[11px] font-semibold text-slate-600 mt-0.5">~30 min</div>
           </div>
           <span class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold shadow-sm">Start →</span>
         </button>
       </div>
 
       <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-        <span id="dmix-subj-meta" class="text-[11px] font-semibold text-slate-500">All subjects balanced mix</span>
-        <button type="button" id="dmix-later-btn" class="text-xs font-bold text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg hover:bg-slate-100 transition">Maybe Later</button>
+        <span id="dmix-subj-meta" class="text-[11px] font-semibold text-slate-500">Random PYQs</span>
+        <button type="button" id="dmix-later-btn" class="text-xs font-bold text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg hover:bg-slate-100 transition">Later</button>
       </div>
     </div>
   </div>
@@ -10085,7 +10110,7 @@ Explanation: The MPC is a 6-member statutory body chaired by the RBI Governor th
       if (meta) {
         var b = collectSubjectBuckets();
         var sCount = Object.keys(b).length;
-        meta.textContent = sCount > 0 ? ('Balanced across ' + sCount + ' subjects') : 'All subjects balanced mix';
+        meta.textContent = sCount > 0 ? (sCount + ' subjects • PYQs') : 'Random PYQs';
       }
       ov.style.display = 'flex';
     };
@@ -10880,6 +10905,192 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initTrendPredExtras);
     else initTrendPredExtras();
+  })();
+  </script>
+
+  <script>
+  (function() {
+    var HI_MONTHS = {
+      'January':'जनवरी','February':'फ़रवरी','March':'मार्च','April':'अप्रैल',
+      'May':'मई','June':'जून','July':'जुलाई','August':'अगस्त',
+      'September':'सितम्बर','October':'अक्टूबर','November':'नवम्बर','December':'दिसम्बर'
+    };
+    var EN_MONTHS = {};
+    Object.keys(HI_MONTHS).forEach(function(en) { EN_MONTHS[HI_MONTHS[en]] = en; });
+
+    function setTxt(id, txt) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    }
+    function setHtml(id, h) {
+      var el = document.getElementById(id);
+      if (el) el.innerHTML = h;
+    }
+    function setPh(id, ph) {
+      var el = document.getElementById(id);
+      if (el) el.placeholder = ph;
+    }
+
+    function translateMonthText(raw, isHi) {
+      if (!raw) return raw;
+      var out = String(raw);
+      if (isHi) {
+        Object.keys(HI_MONTHS).forEach(function(en) { out = out.replace(en, HI_MONTHS[en]); });
+      } else {
+        Object.keys(EN_MONTHS).forEach(function(hi) { out = out.replace(hi, EN_MONTHS[hi]); });
+      }
+      return out;
+    }
+
+    window.syncAllLanguageUI = function(lang) {
+      var isHi = (lang === 'hi');
+
+      // 1) Header Back & Auth
+      var backBtn = document.getElementById('global-back-btn');
+      if (backBtn) {
+        backBtn.innerHTML = '<span>←</span><span class="hidden sm:inline">' + (isHi ? 'पीछे' : 'Back') + '</span>';
+        backBtn.title = isHi ? 'पिछला सेक्शन' : 'Back (Previous Section)';
+      }
+      var authBtn = document.getElementById('supabase-auth-btn');
+      if (authBtn && /log\s*in|लॉग\s*इन/i.test(authBtn.textContent || '')) {
+        authBtn.textContent = isHi ? 'प्रवेश करें' : 'Log In';
+      }
+
+      // 2) Top Full-Month Attendance Strip
+      var mTop = document.getElementById('top-att-month-label');
+      if (mTop) mTop.textContent = translateMonthText(mTop.textContent, isHi);
+      setTxt('top-att-rule-badge', isHi ? '50+ प्रश्न' : '50+ Qs');
+      setHtml('top-daily-mix-btn', '<span>⚡</span><span>' + (isHi ? 'दैनिक' : 'Daily') + '</span>');
+
+      var dlEl = document.getElementById('top-att-days-left');
+      if (dlEl) {
+        var curDl = dlEl.textContent || '';
+        var numMatch = curDl.match(/(\d+)/);
+        if (numMatch) {
+          dlEl.textContent = isHi ? ('🎯 ' + numMatch[1] + ' दिन बाकी') : ('🎯 ' + numMatch[1] + ' days left');
+        } else if (/exam\s*day|आज\s*परीक्षा/i.test(curDl)) {
+          dlEl.textContent = isHi ? '🎯 आज परीक्षा!' : '🎯 Exam Day!';
+        } else if (/passed|बीत\s*गया/i.test(curDl)) {
+          dlEl.textContent = isHi ? '🎯 लक्ष्य बीत गया' : '🎯 Target passed';
+        } else if (/set\s*target|लक्ष्य\s*सेट/i.test(curDl)) {
+          dlEl.textContent = isHi ? '🎯 लक्ष्य सेट करें' : '🎯 Set target';
+        }
+      }
+
+      // 3) Target Calendar
+      var calM = document.getElementById('tcal-month-label');
+      if (calM) calM.textContent = translateMonthText(calM.textContent, isHi);
+      setTxt('tcal-save-btn', isHi ? 'सहेजें' : 'Save');
+      setTxt('tcal-reset-btn', isHi ? 'पुनः सेट' : 'Reset');
+      setTxt('tcal-jump-exam', isHi ? 'परीक्षा तिथि' : 'Exam Date');
+      setTxt('tcal-save-note-btn', isHi ? 'टिप्पणी सहेजें' : 'Save Note');
+      setPh('tcal-exam-name', isHi ? 'जैसे: UPSC प्रारंभिक 2027' : 'e.g. UPSC Prelims 2027');
+      setPh('tcal-day-note', isHi ? 'दैनिक लक्ष्य / टिप्पणी...' : 'Daily goal / note...');
+      var doneBtn = document.getElementById('tcal-toggle-done-btn');
+      if (doneBtn) {
+        var isDone = /completed|✅/i.test(doneBtn.textContent || '');
+        doneBtn.textContent = isDone ? (isHi ? 'पूर्ण ✅' : 'Completed ✅') : (isHi ? 'पूर्ण करें ✓' : 'Mark Done ✓');
+      }
+
+      // 4) Daily Random Test Modal
+      var dmixCard = document.getElementById('daily-mix-modal-card');
+      if (dmixCard) {
+        var h3 = dmixCard.querySelector('h3');
+        if (h3) h3.textContent = isHi ? 'दैनिक मिश्रित अभ्यास' : 'Daily Random Test';
+        var dmBadge = dmixCard.querySelector('.uppercase span:first-child');
+        if (dmBadge) dmBadge.textContent = isHi ? '⚡ दैनिक अभ्यास' : '⚡ Daily Test';
+        var modeExam = dmixCard.querySelector('[data-dmix-mode="exam"]');
+        if (modeExam) modeExam.textContent = isHi ? 'परीक्षा माध्यम (घड़ी)' : 'Exam Mode (Timer)';
+        var modePrac = dmixCard.querySelector('[data-dmix-mode="practice"]');
+        if (modePrac) modePrac.textContent = isHi ? 'अभ्यास माध्यम' : 'Practice Mode';
+        var s15 = document.getElementById('dmix-start-15');
+        if (s15) {
+          var t15 = s15.querySelector('.dmix-opt-title'); if (t15) t15.textContent = isHi ? '15 प्रश्न' : '15 Questions';
+          var m15 = s15.querySelector('.dmix-opt-meta'); if (m15) m15.textContent = isHi ? '~18 मिनट' : '~18 min';
+          var b15 = s15.querySelector('span:last-child'); if (b15) b15.textContent = isHi ? 'प्रारंभ →' : 'Start →';
+        }
+        var s25 = document.getElementById('dmix-start-25');
+        if (s25) {
+          var t25 = s25.querySelector('.dmix-opt-title span:first-child'); if (t25) t25.textContent = isHi ? '25 प्रश्न' : '25 Questions';
+          var tag25 = s25.querySelector('.dmix-opt-title span:nth-child(2)'); if (tag25) tag25.textContent = isHi ? 'सर्वोत्तम' : 'Best';
+          var m25 = s25.querySelector('.dmix-opt-meta'); if (m25) m25.textContent = isHi ? '~30 मिनट' : '~30 min';
+          var b25 = s25.querySelector('span:last-child'); if (b25) b25.textContent = isHi ? 'शुरू →' : 'Start →';
+        }
+        setTxt('dmix-later-btn', isHi ? 'बाद में' : 'Later');
+        var dMeta = document.getElementById('dmix-subj-meta');
+        if (dMeta) {
+          var mc = (dMeta.textContent || '').match(/(\d+)/);
+          dMeta.textContent = mc ? (isHi ? (mc[1] + ' विषय • पूर्व प्रश्न') : (mc[1] + ' subjects • PYQs')) : (isHi ? 'मिश्रित पूर्व प्रश्न' : 'Random PYQs');
+        }
+      }
+
+      // 5) Share Score Modal & Button
+      setHtml('res-share-btn', '<span>📤</span><span>' + (isHi ? 'अंक साझा करें' : 'Share Score') + '</span>');
+      var shCard = document.getElementById('share-score-modal-card');
+      if (shCard) {
+        var shH3 = shCard.querySelector('h3');
+        if (shH3) shH3.textContent = isHi ? 'अपने अंक साझा करें' : 'Share Your Score';
+        var shBdg = shCard.querySelector('.uppercase span');
+        if (shBdg) shBdg.textContent = isHi ? '📤 परिणाम साझा करें' : '📤 Share Result';
+        setHtml('sh-btn-whatsapp', '<span>💬</span><span>' + (isHi ? 'WhatsApp पर भेजें' : 'WhatsApp') + '</span>');
+        setHtml('sh-btn-telegram', '<span>✈️</span><span>' + (isHi ? 'Telegram पर भेजें' : 'Telegram') + '</span>');
+        setHtml('sh-btn-copy', '<span>📋</span><span>' + (isHi ? 'पाठ कॉपी करें' : 'Copy Text') + '</span>');
+        setHtml('sh-btn-png', '<span>🖼️</span><span>' + (isHi ? 'चित्र सहेजें' : 'Save Card PNG') + '</span>');
+        setHtml('sh-btn-native', '<span>📤</span><span>' + (isHi ? 'अन्य साझा विकल्प' : 'More Share Options') + '</span>');
+      }
+
+      // 6) Trend Random Box
+      var trBox = document.getElementById('trend-random-box');
+      if (trBox) {
+        var trB = trBox.querySelector('.uppercase span'); if (trB) trB.textContent = isHi ? '📈 रुझान आधारित अभ्यास' : '📈 Trend Random Practice';
+        var trH = trBox.querySelector('h4'); if (trH) trH.textContent = isHi ? 'रुझान आधारित प्रश्न' : 'Trend Random Questions';
+        var trBtns = trBox.querySelectorAll('button');
+        if (trBtns[0]) trBtns[0].textContent = isHi ? '🔥 10 मुख्य प्रश्न' : '🔥 10 Top-Yield';
+        if (trBtns[1]) trBtns[1].textContent = isHi ? '🎲 15 प्रश्न' : '🎲 15 Qs';
+        if (trBtns[2]) trBtns[2].textContent = isHi ? '🎲 25 प्रश्न' : '🎲 25 Qs';
+      }
+
+      // 7) Dynamic Prediction Box
+      var prBox = document.getElementById('pred-dynamic-box');
+      if (prBox) {
+        var prB = prBox.querySelector('.uppercase span'); if (prB) prB.textContent = isHi ? '🔮 निरंतर बदलते पूर्वानुमान' : '🔮 Always Changing Forecast';
+        var prH = prBox.querySelector('h4'); if (prH) prH.textContent = isHi ? 'संभावित भविष्य प्रश्न' : 'Future Prediction Questions';
+        var prBtns = prBox.querySelectorAll('button');
+        if (prBtns[0]) prBtns[0].textContent = isHi ? '🔄 बदलें' : '🔄 Change';
+        if (prBtns[1]) prBtns[1].textContent = isHi ? '🔮 15 प्रश्न' : '🔮 15 Qs';
+        if (prBtns[2]) prBtns[2].textContent = isHi ? '🔮 25 प्रश्न' : '🔮 25 Qs';
+      }
+
+      // 8) Results buttons & History Resume/Analysis buttons
+      var retBtn = document.getElementById('res-retake-btn');
+      if (retBtn) retBtn.innerHTML = '<i data-lucide="rotate-ccw" class="w-4 h-4"></i> ' + (isHi ? 'पुनः दें' : 'Retake');
+      var homeBtn = document.getElementById('res-home-btn');
+      if (homeBtn) homeBtn.innerHTML = '<i data-lucide="folders" class="w-4 h-4"></i> ' + (isHi ? 'सभी विषय' : 'All Folders');
+
+      document.querySelectorAll('.resume-history-btn').forEach(function(b) {
+        b.textContent = isHi ? '▶ जारी रखें' : '▶ Resume Test';
+      });
+      document.querySelectorAll('.review-history-btn').forEach(function(b) {
+        b.textContent = isHi ? 'विश्लेषण' : 'Analysis';
+      });
+
+      // 9) Update active Question Year badge if inside a test
+      var yrBadge = document.getElementById('q-year-badge');
+      if (yrBadge && yrBadge.textContent) {
+        var ym = yrBadge.textContent.match(/(19\d{2}|20\d{2})/);
+        if (ym) yrBadge.textContent = isHi ? ('📅 वर्ष ' + ym[1]) : ('📅 Year: ' + ym[1]);
+      }
+
+      // 10) Save document lang attribute
+      try { if (document.documentElement) document.documentElement.lang = isHi ? 'hi' : 'en'; } catch (e) {}
+    };
+
+    function bootLangSync() {
+      var lang = (typeof state !== 'undefined' && state.lang) ? state.lang : 'en';
+      window.syncAllLanguageUI(lang);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootLangSync);
+    else bootLangSync();
   })();
   </script>
 </body>
