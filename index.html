@@ -208,6 +208,11 @@
     body.dark #open-pyq-folder-card:hover { background: #6366f1 !important; }
 
     /* Folder Cards & explicit Open buttons */
+    body.dark #subjects-update-note {
+      background: rgba(79, 70, 229, 0.16) !important;
+      border-color: rgba(129, 140, 248, 0.45) !important;
+      color: #e0e7ff !important;
+    }
     body.dark .folder-card {
       background: #1e293b !important;
       border-color: #334155 !important;
@@ -1478,6 +1483,12 @@
           <h2 id="folders-heading" class="text-lg font-bold text-slate-900">Subjects</h2>
           <p id="folders-sub" class="hidden"></p>
         </div>
+      </div>
+
+      <!-- Note Banner (above Subject Folders) -->
+      <div id="subjects-update-note" class="rounded-xl border border-indigo-200 bg-indigo-50/70 px-3.5 py-2.5 flex items-center gap-2.5 text-xs sm:text-sm text-indigo-900">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[10px] font-bold uppercase tracking-wide shrink-0">Note</span>
+        <span class="font-medium">New tests will be updated here soon.</span>
       </div>
 
       <!-- Subject Folders Grid -->
