@@ -12523,18 +12523,33 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       border-color: #334155 !important;
     }
     body.dark #perf-tracker-card .pt-coach {
-      background: rgba(79, 70, 229, 0.16) !important;
-      border-color: rgba(129, 140, 248, 0.45) !important;
-      color: #e0e7ff !important;
+      background: rgba(79, 70, 229, 0.22) !important;
+      border-color: rgba(129, 140, 248, 0.55) !important;
+      color: #f1f5f9 !important;
+    }
+    body.dark #perf-tracker-card .pt-coach div,
+    body.dark #perf-tracker-card .pt-coach ul,
+    body.dark #perf-tracker-card .pt-coach li {
+      color: #f1f5f9 !important;
+    }
+    body.dark #perf-tracker-card .pt-coach b {
+      color: #a5b4fc !important;
+    }
+    body.dark #perf-tracker-card .pt-topic-chip {
+      background: #0f172a !important;
+      border-color: #475569 !important;
+      color: #f8fafc !important;
     }
     body.dark #perf-tracker-card .pt-strong-card {
-      background: rgba(16, 185, 129, 0.14) !important;
-      border-color: rgba(52, 211, 153, 0.45) !important;
+      background: rgba(16, 185, 129, 0.16) !important;
+      border-color: rgba(52, 211, 153, 0.5) !important;
     }
+    body.dark #perf-tracker-card .pt-strong-card .text-emerald-800 { color: #a7f3d0 !important; }
     body.dark #perf-tracker-card .pt-weak-card {
-      background: rgba(244, 63, 94, 0.14) !important;
-      border-color: rgba(251, 113, 133, 0.45) !important;
+      background: rgba(244, 63, 94, 0.16) !important;
+      border-color: rgba(251, 113, 133, 0.5) !important;
     }
+    body.dark #perf-tracker-card .pt-weak-card .text-rose-800 { color: #fecdd3 !important; }
     body.dark #pt-badge,
     body.dark #pt-refresh-btn {
       background: #0f172a !important;
@@ -12645,19 +12660,26 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
           qIds.forEach(id => {
             const q = qMap[id];
             const name = normalizeSubject(q ? (q.subject || q.folderId) : (r.folderId || r.suiteTitle));
-            if (!subj[name]) subj[name] = { name, correct: 0, wrong: 0, skipped: 0, total: 0, timeSec: 0, timed: 0, negLost: 0 };
+            if (!subj[name]) subj[name] = { name, correct: 0, wrong: 0, skipped: 0, total: 0, timeSec: 0, timed: 0, negLost: 0, topics: {} };
             const bucket = subj[name];
             bucket.total += 1;
             const picked = ans[id];
+            const rawTopic = q ? (q.topic || q.subtopic || q.section || q.type || '') : '';
+            const topicName = rawTopic ? String(rawTopic).trim() : '';
+            if (topicName && !bucket.topics[topicName]) bucket.topics[topicName] = { name: topicName, correct: 0, wrong: 0, skipped: 0 };
             if (picked === undefined || picked === null) {
               bucket.skipped += 1;
+              if (topicName) bucket.topics[topicName].skipped += 1;
             } else if (q && Number(picked) === Number(q.answer)) {
               bucket.correct += 1;
+              if (topicName) bucket.topics[topicName].correct += 1;
             } else if (q) {
               bucket.wrong += 1;
               bucket.negLost += wrongPenalty;
+              if (topicName) bucket.topics[topicName].wrong += 1;
             } else {
               bucket.skipped += 1;
+              if (topicName) bucket.topics[topicName].skipped += 1;
             }
             const tVal = Number(tq[id]);
             if (tVal > 0 && tVal < 600) {
@@ -12688,7 +12710,11 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
         if (attempted === 0) status = 'none';
         else if (acc >= 70) status = 'strong';
         else if (acc < 45) status = 'weak';
-        return Object.assign({}, s, { attempted, acc, attRate, avgSec, status });
+        const weakTopics = Object.values(s.topics || {})
+          .filter(t => (t.wrong > 0 || t.skipped > 0))
+          .sort((a, b) => (b.wrong * 2 + b.skipped) - (a.wrong * 2 + a.skipped))
+          .slice(0, 3);
+        return Object.assign({}, s, { attempted, acc, attRate, avgSec, status, weakTopics });
       }).sort((a, b) => {
         if (a.attempted === 0 && b.attempted > 0) return 1;
         if (b.attempted === 0 && a.attempted > 0) return -1;
@@ -12766,33 +12792,43 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       const weakest = activeSubjs.length ? activeSubjs[0] : null;
       const strongest = activeSubjs.length ? activeSubjs[activeSubjs.length - 1] : null;
 
-      // Actionable Coach Tips
+      // Simple, concise Coach Tips
       const tips = [];
       if (weakest && weakest.acc < 70) {
         tips.push(hi
-          ? ('सबसे पहले <b>' + esc(subjectHi(weakest.name)) + '</b> (' + weakest.acc + '% सटीकता, ' + weakest.wrong + ' गलत) का रिवीज़न करें — यहाँ सबसे ज़्यादा सुधार की गुंजाइश है।')
-          : ('Prioritize <b>' + esc(weakest.name) + '</b> first (' + weakest.acc + '% accuracy, ' + weakest.wrong + ' wrong) — highest score-gain opportunity.'));
+          ? ('<b>' + esc(subjectHi(weakest.name)) + '</b> पहले सुधारें (' + weakest.acc + '% सही, ' + weakest.wrong + ' गलत)।')
+          : ('Focus on <b>' + esc(weakest.name) + '</b> first (' + weakest.acc + '% accuracy, ' + weakest.wrong + ' wrong).'));
       }
       if (st.attemptedAll > 0 && (st.totalWrong / st.attemptedAll) >= 0.35) {
         tips.push(hi
-          ? ('नेगेटिव मार्किंग से लगभग <b>-' + st.negLostTotal + '</b> अंक कट रहे हैं — केवल उन्हीं प्रश्नों पर प्रयास करें जहाँ 2 विकल्प हट जाएँ।')
-          : ('Negative marking cost you ~<b>-' + st.negLostTotal + '</b> marks — cut blind guesses and stick to 50-50 eliminations.'));
+          ? ('नेगेटिव से <b>-' + st.negLostTotal + '</b> अंक गए — अंधा तुक्का कम करें।')
+          : ('Negative lost: <b>-' + st.negLostTotal + '</b> marks — avoid blind guesses.'));
       }
       if (st.totalAll > 0 && (st.totalSkipped / st.totalAll) >= 0.35) {
         tips.push(hi
-          ? ('छूटे प्रश्न <b>' + Math.round((st.totalSkipped / st.totalAll) * 100) + '%</b> हैं — रोज़ 15-25 प्रश्नों का तेज़ अभ्यास करें ताकि प्रयास दर बढ़े।')
-          : ('You skipped <b>' + Math.round((st.totalSkipped / st.totalAll) * 100) + '%</b> of questions — practice timed 15-25 Q sets to boost attempt rate.'));
+          ? ('<b>' + Math.round((st.totalSkipped / st.totalAll) * 100) + '%</b> प्रश्न छूटे — रोज़ 15-20 Q का समयबद्ध अभ्यास करें।')
+          : ('<b>' + Math.round((st.totalSkipped / st.totalAll) * 100) + '%</b> skipped — do short timed sets daily.'));
       }
       if (st.avgTimeSec > 75) {
         tips.push(hi
-          ? ('औसत समय <b>' + st.avgTimeSec + 's/प्रश्न</b> है (UPSC लक्ष्य ~72s) — कठिन कथन-आधारित प्रश्नों को मार्क कर आगे बढ़ें।')
-          : ('Average pace is <b>' + st.avgTimeSec + 's/Q</b> (UPSC target ~72s) — mark lengthy statements and return later.'));
+          ? ('गति: <b>' + st.avgTimeSec + 's/Q</b> (लक्ष्य ~72s)।')
+          : ('Pace: <b>' + st.avgTimeSec + 's/Q</b> (target ~72s).'));
       }
       if (!tips.length) {
         tips.push(hi
-          ? 'शानदार संतुलन! आपकी सटीकता और गति दोनों मज़बूत हैं — अब फुल-लेंथ PYQ और 2027 संभावित सेट पर फोकस रखें।'
-          : 'Great balance! Both accuracy and pace look strong — keep sharpening with full-length PYQs & 2027 Predict sets.');
+          ? 'संतुलन अच्छा है — अब PYQ और फुल मॉक पर फोकस रखें।'
+          : 'Good balance — keep practicing PYQs & full mocks.');
       }
+
+      // Build clean Weak Topics summary across subjects (max 5 crisp chips)
+      const weakTopicItems = [];
+      st.subjList.forEach(s => {
+        (s.weakTopics || []).forEach(t => {
+          weakTopicItems.push({ subj: s.name, topic: t.name, wrong: t.wrong, skipped: t.skipped, score: t.wrong * 2 + t.skipped });
+        });
+      });
+      weakTopicItems.sort((a, b) => b.score - a.score);
+      const topWeakTopics = weakTopicItems.slice(0, 5);
 
       // Build HTML
       let html = '';
@@ -12859,12 +12895,26 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
         html += '</div></div>';
       }
 
-      // 4. Personalized Action Plan / Coach Box
-      html += '<div class="pt-coach rounded-xl border border-indigo-200 bg-indigo-50/70 p-3.5 space-y-1.5">' +
-        '<div class="text-xs font-extrabold text-indigo-900">📍 ' + (hi ? 'कहाँ और मेहनत करनी चाहिए' : 'Where to Focus Next') + '</div>' +
-        '<ul class="text-xs text-indigo-900/90 space-y-1 list-disc pl-4">' +
+      // 4. Clean Action Plan + Subject-Topic Chips
+      let topicChipsHtml = '';
+      if (topWeakTopics.length) {
+        topicChipsHtml = '<div class="pt-1.5 space-y-1">' +
+          '<div class="text-[11px] font-bold opacity-90">' + (hi ? 'मुख्य विषय और टॉपिक:' : 'Weak Topics to Revise:') + '</div>' +
+          '<div class="flex flex-wrap gap-1.5">' +
+          topWeakTopics.map(it =>
+            '<span class="pt-topic-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-indigo-200 bg-white text-slate-800 text-[11px] font-semibold">' +
+              esc(subjectHi(it.subj)) + ' → ' + esc(it.topic) +
+              (it.wrong ? (' <span class="text-rose-500 font-bold">(' + it.wrong + '✗)</span>') : '') +
+            '</span>'
+          ).join('') +
+          '</div></div>';
+      }
+      html += '<div class="pt-coach rounded-xl border border-indigo-200 bg-indigo-50 p-3.5 space-y-2">' +
+        '<div class="text-xs font-extrabold">📍 ' + (hi ? 'कहाँ और मेहनत करनी चाहिए' : 'Where to Focus Next') + '</div>' +
+        '<ul class="text-xs space-y-1 list-disc pl-4">' +
           tips.map(t => '<li>' + t + '</li>').join('') +
         '</ul>' +
+        topicChipsHtml +
       '</div>';
 
       // 5. Mini Accuracy Trend (last 10 tests)
