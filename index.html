@@ -1498,6 +1498,24 @@
       </div>
     
       <!-- Front Interface Pro Dashboard: Performance Tracker • Daily Flashcards • CSAT Timer Sprint -->
+      <!-- ==================== DETAILED PERFORMANCE TRACKER ==================== -->
+      <section id="perf-tracker-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 flex items-center justify-center text-base shrink-0">📊</div>
+            <div>
+              <h3 id="pt-title" class="text-sm sm:text-base font-extrabold text-slate-900">Performance Tracker</h3>
+              <p id="pt-sub" class="text-[11px] text-slate-500">Strong vs Weak subjects &amp; personalized focus plan</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="pt-badge" class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-700">0 Tests</span>
+            <button type="button" id="pt-refresh-btn" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-bold text-slate-700 cursor-pointer">↻</button>
+          </div>
+        </div>
+        <div id="pt-body" class="space-y-4"></div>
+      </section>
+
       <!-- ==================== EXAM TARGET CALENDAR ==================== -->
       <div id="target-calendar-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -12456,6 +12474,436 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
         startCameraStream();
       }
     }, 300);
+  })();
+  </script>
+
+  <!-- ==================== PERFORMANCE TRACKER BUNDLE ==================== -->
+  <style id="perf-tracker-css">
+    .pt-kpi {
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      padding: 10px 12px;
+    }
+    .pt-bar-track {
+      height: 8px;
+      width: 100%;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .pt-bar-fill {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 0.35s ease;
+    }
+    .pt-strong { background: #10b981; }
+    .pt-avg { background: #f59e0b; }
+    .pt-weak { background: #f43f5e; }
+    .pt-trend-bar {
+      width: 100%;
+      border-radius: 6px 6px 2px 2px;
+      min-height: 4px;
+      transition: height 0.3s ease;
+    }
+    /* Dark Mode polish */
+    body.dark #perf-tracker-card {
+      background: #1e293b !important;
+      border-color: #334155 !important;
+    }
+    body.dark #perf-tracker-card .pt-kpi {
+      background: #0f172a !important;
+      border-color: #334155 !important;
+    }
+    body.dark #perf-tracker-card .pt-bar-track {
+      background: #334155 !important;
+    }
+    body.dark #perf-tracker-card .pt-subcard {
+      background: #0f172a !important;
+      border-color: #334155 !important;
+    }
+    body.dark #perf-tracker-card .pt-coach {
+      background: rgba(79, 70, 229, 0.16) !important;
+      border-color: rgba(129, 140, 248, 0.45) !important;
+      color: #e0e7ff !important;
+    }
+    body.dark #perf-tracker-card .pt-strong-card {
+      background: rgba(16, 185, 129, 0.14) !important;
+      border-color: rgba(52, 211, 153, 0.45) !important;
+    }
+    body.dark #perf-tracker-card .pt-weak-card {
+      background: rgba(244, 63, 94, 0.14) !important;
+      border-color: rgba(251, 113, 133, 0.45) !important;
+    }
+    body.dark #pt-badge,
+    body.dark #pt-refresh-btn {
+      background: #0f172a !important;
+      border-color: #475569 !important;
+      color: #e2e8f0 !important;
+    }
+  </style>
+
+  <script id="perf-tracker-v1">
+  (function () {
+    const bodyEl = document.getElementById('pt-body');
+    const badgeEl = document.getElementById('pt-badge');
+    const titleEl = document.getElementById('pt-title');
+    const subEl = document.getElementById('pt-sub');
+    const refreshBtn = document.getElementById('pt-refresh-btn');
+
+    function isHi() {
+      return typeof state !== 'undefined' && state.lang === 'hi';
+    }
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function buildQuestionMap() {
+      const map = {};
+      function add(arr) {
+        if (!Array.isArray(arr)) return;
+        for (let i = 0; i < arr.length; i++) {
+          const q = arr[i];
+          if (q && q.id && !map[q.id]) map[q.id] = q;
+        }
+      }
+      if (typeof QUESTION_BANK !== 'undefined') add(QUESTION_BANK);
+      if (typeof SECTION_PYQ_DATA !== 'undefined') {
+        if (Array.isArray(SECTION_PYQ_DATA)) add(SECTION_PYQ_DATA);
+        else if (SECTION_PYQ_DATA && typeof SECTION_PYQ_DATA === 'object') {
+          Object.values(SECTION_PYQ_DATA).forEach(v => { if (Array.isArray(v)) add(v); });
+        }
+      }
+      if (typeof PRED_2027_DATA !== 'undefined' && PRED_2027_DATA && Array.isArray(PRED_2027_DATA.questions)) {
+        add(PRED_2027_DATA.questions);
+      }
+      return map;
+    }
+
+    function normalizeSubject(raw) {
+      const s = String(raw || '').toLowerCase();
+      if (!s) return 'General Studies';
+      if (s.includes('polity') || s.includes('constitution') || s.includes('governance')) return 'Indian Polity';
+      if (s.includes('history') || s.includes('art') || s.includes('culture') || s.includes('ancient') || s.includes('medieval') || s.includes('modern')) return 'History & Culture';
+      if (s.includes('geo')) return 'Geography';
+      if (s.includes('econ') || s.includes('budget') || s.includes('banking')) return 'Indian Economy';
+      if (s.includes('env') || s.includes('ecol') || s.includes('biodiv') || s.includes('climate')) return 'Environment & Ecology';
+      if (s.includes('sci') || s.includes('tech') || s.includes('space') || s.includes('bio')) return 'Science & Technology';
+      if (s.includes('current') || s.includes('affair')) return 'Current Affairs';
+      if (s.includes('csat') || s.includes('comprehension') || s.includes('quant') || s.includes('reasoning')) return 'CSAT (Paper-II)';
+      return String(raw).trim();
+    }
+
+    function subjectHi(name) {
+      const m = {
+        'Indian Polity': 'भारतीय राजव्यवस्था',
+        'History & Culture': 'इतिहास एवं संस्कृति',
+        'Geography': 'भूगोल',
+        'Indian Economy': 'भारतीय अर्थव्यवस्था',
+        'Environment & Ecology': 'पर्यावरण एवं पारिस्थितिकी',
+        'Science & Technology': 'विज्ञान एवं प्रौद्योगिकी',
+        'Current Affairs': 'समसामयिकी',
+        'CSAT (Paper-II)': 'सीसैट (पेपर-II)',
+        'General Studies': 'सामान्य अध्ययन'
+      };
+      return isHi() ? (m[name] || name) : name;
+    }
+
+    function computeStats() {
+      const hist = (typeof state !== 'undefined' && Array.isArray(state.history)) ? state.history : [];
+      const completed = hist.filter(r => r && (r.correct !== undefined || r.netScore !== undefined || (Array.isArray(r.questionIds) && r.questionIds.length > 0)));
+      const qMap = buildQuestionMap();
+      const subj = {};
+      let totalCorrect = 0, totalWrong = 0, totalSkipped = 0, totalTimeSec = 0, timedQs = 0;
+      let sumPct = 0, bestPct = 0, negLostTotal = 0;
+      const trend = [];
+
+      completed.forEach(r => {
+        const c = Number(r.correct) || 0;
+        const w = Number(r.wrong) || 0;
+        const sk = Number(r.skipped) || 0;
+        const pct = Number(r.percent) || (r.maxScore ? Math.round(((Number(r.netScore) || 0) / Number(r.maxScore)) * 100) : 0);
+        totalCorrect += c;
+        totalWrong += w;
+        totalSkipped += sk;
+        sumPct += pct;
+        if (pct > bestPct) bestPct = pct;
+        const isCsat = !!(r.isCsat || String(r.suiteTitle || '').toLowerCase().includes('csat'));
+        const wrongPenalty = isCsat ? (2.5 / 3) : (2 / 3);
+        negLostTotal += w * wrongPenalty;
+        trend.push({
+          title: r.suiteTitle || r.title || 'Test',
+          acc: Number(r.accuracy) || ((c + w) ? Math.round((c / (c + w)) * 100) : 0),
+          pct: Math.max(0, Math.min(100, pct))
+        });
+
+        const qIds = Array.isArray(r.questionIds) ? r.questionIds : [];
+        const ans = r.answers || {};
+        const tq = r.timePerQ || {};
+        if (qIds.length > 0) {
+          qIds.forEach(id => {
+            const q = qMap[id];
+            const name = normalizeSubject(q ? (q.subject || q.folderId) : (r.folderId || r.suiteTitle));
+            if (!subj[name]) subj[name] = { name, correct: 0, wrong: 0, skipped: 0, total: 0, timeSec: 0, timed: 0, negLost: 0 };
+            const bucket = subj[name];
+            bucket.total += 1;
+            const picked = ans[id];
+            if (picked === undefined || picked === null) {
+              bucket.skipped += 1;
+            } else if (q && Number(picked) === Number(q.answer)) {
+              bucket.correct += 1;
+            } else if (q) {
+              bucket.wrong += 1;
+              bucket.negLost += wrongPenalty;
+            } else {
+              bucket.skipped += 1;
+            }
+            const tVal = Number(tq[id]);
+            if (tVal > 0 && tVal < 600) {
+              bucket.timeSec += tVal;
+              bucket.timed += 1;
+              totalTimeSec += tVal;
+              timedQs += 1;
+            }
+          });
+        } else {
+          // Fallback if a legacy record has no questionIds
+          const name = normalizeSubject(r.folderId || r.suiteTitle);
+          if (!subj[name]) subj[name] = { name, correct: 0, wrong: 0, skipped: 0, total: 0, timeSec: 0, timed: 0, negLost: 0 };
+          subj[name].correct += c;
+          subj[name].wrong += w;
+          subj[name].skipped += sk;
+          subj[name].total += (c + w + sk);
+          subj[name].negLost += w * wrongPenalty;
+        }
+      });
+
+      const subjList = Object.values(subj).map(s => {
+        const attempted = s.correct + s.wrong;
+        const acc = attempted ? Math.round((s.correct / attempted) * 100) : 0;
+        const attRate = s.total ? Math.round((attempted / s.total) * 100) : 0;
+        const avgSec = s.timed ? Math.round(s.timeSec / s.timed) : 0;
+        let status = 'avg';
+        if (attempted === 0) status = 'none';
+        else if (acc >= 70) status = 'strong';
+        else if (acc < 45) status = 'weak';
+        return Object.assign({}, s, { attempted, acc, attRate, avgSec, status });
+      }).sort((a, b) => {
+        if (a.attempted === 0 && b.attempted > 0) return 1;
+        if (b.attempted === 0 && a.attempted > 0) return -1;
+        if (a.acc !== b.acc) return a.acc - b.acc; // weakest first so user sees priority
+        return b.wrong - a.wrong;
+      });
+
+      const attemptedAll = totalCorrect + totalWrong;
+      const totalAll = attemptedAll + totalSkipped;
+      return {
+        testsCount: completed.length,
+        totalCorrect, totalWrong, totalSkipped,
+        totalAll, attemptedAll,
+        overallAcc: attemptedAll ? Math.round((totalCorrect / attemptedAll) * 100) : 0,
+        attemptRate: totalAll ? Math.round((attemptedAll / totalAll) * 100) : 0,
+        avgPct: completed.length ? Math.round(sumPct / completed.length) : 0,
+        bestPct,
+        negLostTotal: Number(negLostTotal.toFixed(1)),
+        avgTimeSec: timedQs ? Math.round(totalTimeSec / timedQs) : 0,
+        subjList,
+        trend: trend.slice(0, 10).reverse()
+      };
+    }
+
+    function launchWeakSubjectPractice(subjName) {
+      const pool = Object.values(buildQuestionMap()).filter(q => {
+        if (Number(q.answer) < 0) return false;
+        return normalizeSubject(q.subject || q.folderId) === subjName;
+      });
+      if (!pool.length) return;
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+      }
+      const sample = pool.slice(0, Math.min(15, pool.length));
+      const suite = {
+        id: 'weak-focus-' + Date.now(),
+        folderId: sample[0].folderId || 'polity',
+        title: 'Focus: ' + subjName + ' (' + sample.length + ' Qs)',
+        titleHi: 'फोकस अभ्यास: ' + subjectHi(subjName) + ' (' + sample.length + ' प्रश्न)',
+        durationMin: Math.max(5, Math.ceil(sample.length * 1.2)),
+        questionIds: sample.map(q => q.id),
+        isCustom: true
+      };
+      state.activeTest = suite;
+      state.activeQuestions = sample;
+      state.answers = {};
+      state.marked = {};
+      state.currentIndex = 0;
+      state.selectedMode = 'practice';
+      state.remainingSec = suite.durationMin * 60;
+      if (typeof switchView === 'function') switchView('test');
+      if (typeof renderQuestion === 'function') renderQuestion();
+    }
+
+    window.renderPerformanceTracker = function () {
+      if (!bodyEl) return;
+      const hi = isHi();
+      if (titleEl) titleEl.textContent = hi ? 'प्रदर्शन विश्लेषक (Performance Tracker)' : 'Performance Tracker';
+      if (subEl) subEl.textContent = hi ? 'मज़बूत बनाम कमज़ोर विषय और फोकस योजना' : 'Strong vs Weak subjects & personalized focus plan';
+
+      const st = computeStats();
+      if (badgeEl) badgeEl.textContent = st.testsCount + ' ' + (hi ? 'टेस्ट' : (st.testsCount === 1 ? 'Test' : 'Tests'));
+
+      if (st.testsCount === 0) {
+        bodyEl.innerHTML =
+          '<div class="pt-subcard rounded-xl border border-dashed border-slate-300 bg-slate-50/70 p-6 text-center space-y-1.5">' +
+            '<div class="text-sm font-bold text-slate-800">' + (hi ? 'अभी कोई पूर्ण टेस्ट डेटा नहीं है' : 'No completed test data yet') + '</div>' +
+            '<div class="text-xs text-slate-500">' + (hi ? '1 टेस्ट पूरा करते ही यहाँ आपके मज़बूत और कमज़ोर विषय की पूरी रिपोर्ट दिखेगी।' : 'Complete at least 1 test to unlock your detailed Strong vs Weak subject breakdown.') + '</div>' +
+          '</div>';
+        return;
+      }
+
+      const activeSubjs = st.subjList.filter(s => s.attempted > 0);
+      const weakest = activeSubjs.length ? activeSubjs[0] : null;
+      const strongest = activeSubjs.length ? activeSubjs[activeSubjs.length - 1] : null;
+
+      // Actionable Coach Tips
+      const tips = [];
+      if (weakest && weakest.acc < 70) {
+        tips.push(hi
+          ? ('सबसे पहले <b>' + esc(subjectHi(weakest.name)) + '</b> (' + weakest.acc + '% सटीकता, ' + weakest.wrong + ' गलत) का रिवीज़न करें — यहाँ सबसे ज़्यादा सुधार की गुंजाइश है।')
+          : ('Prioritize <b>' + esc(weakest.name) + '</b> first (' + weakest.acc + '% accuracy, ' + weakest.wrong + ' wrong) — highest score-gain opportunity.'));
+      }
+      if (st.attemptedAll > 0 && (st.totalWrong / st.attemptedAll) >= 0.35) {
+        tips.push(hi
+          ? ('नेगेटिव मार्किंग से लगभग <b>-' + st.negLostTotal + '</b> अंक कट रहे हैं — केवल उन्हीं प्रश्नों पर प्रयास करें जहाँ 2 विकल्प हट जाएँ।')
+          : ('Negative marking cost you ~<b>-' + st.negLostTotal + '</b> marks — cut blind guesses and stick to 50-50 eliminations.'));
+      }
+      if (st.totalAll > 0 && (st.totalSkipped / st.totalAll) >= 0.35) {
+        tips.push(hi
+          ? ('छूटे प्रश्न <b>' + Math.round((st.totalSkipped / st.totalAll) * 100) + '%</b> हैं — रोज़ 15-25 प्रश्नों का तेज़ अभ्यास करें ताकि प्रयास दर बढ़े।')
+          : ('You skipped <b>' + Math.round((st.totalSkipped / st.totalAll) * 100) + '%</b> of questions — practice timed 15-25 Q sets to boost attempt rate.'));
+      }
+      if (st.avgTimeSec > 75) {
+        tips.push(hi
+          ? ('औसत समय <b>' + st.avgTimeSec + 's/प्रश्न</b> है (UPSC लक्ष्य ~72s) — कठिन कथन-आधारित प्रश्नों को मार्क कर आगे बढ़ें।')
+          : ('Average pace is <b>' + st.avgTimeSec + 's/Q</b> (UPSC target ~72s) — mark lengthy statements and return later.'));
+      }
+      if (!tips.length) {
+        tips.push(hi
+          ? 'शानदार संतुलन! आपकी सटीकता और गति दोनों मज़बूत हैं — अब फुल-लेंथ PYQ और 2027 संभावित सेट पर फोकस रखें।'
+          : 'Great balance! Both accuracy and pace look strong — keep sharpening with full-length PYQs & 2027 Predict sets.');
+      }
+
+      // Build HTML
+      let html = '';
+
+      // 1. Overall KPI Grid
+      html += '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">' +
+        '<div class="pt-kpi"><div class="text-[11px] font-semibold text-slate-500">' + (hi ? 'कुल सटीकता' : 'Accuracy') + '</div><div class="text-lg sm:text-xl font-extrabold text-indigo-600">' + st.overallAcc + '%</div><div class="text-[10px] text-slate-500">' + st.totalCorrect + '✓ / ' + st.totalWrong + '✗</div></div>' +
+        '<div class="pt-kpi"><div class="text-[11px] font-semibold text-slate-500">' + (hi ? 'औसत / सर्वश्रेष्ठ' : 'Avg / Best') + '</div><div class="text-lg sm:text-xl font-extrabold text-slate-900">' + st.avgPct + '% <span class="text-xs font-bold text-emerald-600">/ ' + st.bestPct + '%</span></div><div class="text-[10px] text-slate-500">' + st.testsCount + ' ' + (hi ? 'टेस्ट' : 'tests') + '</div></div>' +
+        '<div class="pt-kpi"><div class="text-[11px] font-semibold text-slate-500">' + (hi ? 'प्रयास दर' : 'Attempt Rate') + '</div><div class="text-lg sm:text-xl font-extrabold text-slate-900">' + st.attemptRate + '%</div><div class="text-[10px] text-slate-500">' + st.attemptedAll + '/' + st.totalAll + ' Qs</div></div>' +
+        '<div class="pt-kpi"><div class="text-[11px] font-semibold text-slate-500">' + (hi ? 'नेगेटिव नुकसान' : 'Neg. Lost') + '</div><div class="text-lg sm:text-xl font-extrabold text-rose-600">-' + st.negLostTotal + '</div><div class="text-[10px] text-slate-500">' + (st.avgTimeSec ? (st.avgTimeSec + 's/Q') : (hi ? 'समय ट्रैक चालू' : 'marks lost')) + '</div></div>' +
+      '</div>';
+
+      // 2. Strongest vs Weakest Highlight Cards
+      if (strongest && weakest) {
+        html += '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+          '<div class="pt-strong-card rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 flex items-center justify-between gap-3">' +
+            '<div class="min-w-0">' +
+              '<div class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-700">💪 ' + (hi ? 'सबसे मज़बूत विषय' : 'Strongest Subject') + '</div>' +
+              '<div class="text-sm font-extrabold text-slate-900 truncate">' + esc(subjectHi(strongest.name)) + '</div>' +
+              '<div class="text-[11px] text-emerald-800">' + strongest.acc + '% ' + (hi ? 'सटीकता' : 'accuracy') + ' • ' + strongest.correct + '✓ ' + strongest.wrong + '✗</div>' +
+            '</div>' +
+            '<div class="text-xl font-extrabold text-emerald-700 shrink-0">' + strongest.acc + '%</div>' +
+          '</div>' +
+          '<div class="pt-weak-card rounded-xl border border-rose-200 bg-rose-50/70 p-3.5 flex items-center justify-between gap-3">' +
+            '<div class="min-w-0">' +
+              '<div class="text-[10px] font-extrabold uppercase tracking-wide text-rose-700">🎯 ' + (hi ? 'मेहनत यहाँ करें (कमज़ोर)' : 'Focus Here (Weakest)') + '</div>' +
+              '<div class="text-sm font-extrabold text-slate-900 truncate">' + esc(subjectHi(weakest.name)) + '</div>' +
+              '<div class="text-[11px] text-rose-800">' + weakest.acc + '% ' + (hi ? 'सटीकता' : 'accuracy') + ' • ' + weakest.wrong + '✗ ' + weakest.skipped + ' ' + (hi ? 'छूटे' : 'skipped') + '</div>' +
+            '</div>' +
+            '<button type="button" id="pt-practice-weak-btn" data-subj="' + esc(weakest.name) + '" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold cursor-pointer shrink-0">' + (hi ? 'अभ्यास →' : 'Practice →') + '</button>' +
+          '</div>' +
+        '</div>';
+      }
+
+      // 3. Subject-wise Accuracy Breakdown
+      if (st.subjList.length) {
+        html += '<div class="pt-subcard rounded-xl border border-slate-200 bg-white p-3.5 space-y-2.5">' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<div class="text-xs font-extrabold text-slate-800">' + (hi ? 'विषयवार प्रदर्शन (कमज़ोर से मज़बूत)' : 'Subject Breakdown (Weakest First)') + '</div>' +
+            '<div class="text-[10px] text-slate-500 flex items-center gap-2">' +
+              '<span><b class="text-emerald-600">●</b> ≥70%</span>' +
+              '<span><b class="text-amber-500">●</b> 45-69%</span>' +
+              '<span><b class="text-rose-500">●</b> &lt;45%</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="space-y-2.5">';
+        st.subjList.forEach(s => {
+          const barCls = s.status === 'strong' ? 'pt-strong' : (s.status === 'weak' ? 'pt-weak' : 'pt-avg');
+          const pillTxt = s.status === 'strong' ? (hi ? 'मज़बूत' : 'Strong') : (s.status === 'weak' ? (hi ? 'कमज़ोर' : 'Weak') : (s.status === 'none' ? (hi ? 'छूटा' : 'Skipped') : (hi ? 'औसत' : 'Average')));
+          const pillCls = s.status === 'strong' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : (s.status === 'weak' ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-amber-50 text-amber-700 border-amber-200');
+          html += '<div class="space-y-1">' +
+            '<div class="flex items-center justify-between gap-2 text-xs">' +
+              '<div class="flex items-center gap-2 min-w-0">' +
+                '<span class="font-bold text-slate-800 truncate">' + esc(subjectHi(s.name)) + '</span>' +
+                '<span class="px-1.5 py-0.5 rounded-md border text-[10px] font-bold shrink-0 ' + pillCls + '">' + pillTxt + '</span>' +
+              '</div>' +
+              '<div class="text-[11px] font-semibold text-slate-600 shrink-0">' +
+                s.acc + '% <span class="text-slate-400">(' + s.correct + '✓ ' + s.wrong + '✗ ' + s.skipped + '—' + (s.avgSec ? (' • ' + s.avgSec + 's') : '') + ')</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="pt-bar-track"><div class="pt-bar-fill ' + barCls + '" style="width:' + Math.max(2, s.acc) + '%;"></div></div>' +
+          '</div>';
+        });
+        html += '</div></div>';
+      }
+
+      // 4. Personalized Action Plan / Coach Box
+      html += '<div class="pt-coach rounded-xl border border-indigo-200 bg-indigo-50/70 p-3.5 space-y-1.5">' +
+        '<div class="text-xs font-extrabold text-indigo-900">📍 ' + (hi ? 'कहाँ और मेहनत करनी चाहिए' : 'Where to Focus Next') + '</div>' +
+        '<ul class="text-xs text-indigo-900/90 space-y-1 list-disc pl-4">' +
+          tips.map(t => '<li>' + t + '</li>').join('') +
+        '</ul>' +
+      '</div>';
+
+      // 5. Mini Accuracy Trend (last 10 tests)
+      if (st.trend.length >= 2) {
+        html += '<div class="pt-subcard rounded-xl border border-slate-200 bg-white p-3.5 space-y-2">' +
+          '<div class="text-xs font-extrabold text-slate-800">' + (hi ? 'हाल के टेस्ट का रुझान (Accuracy %)' : 'Recent Test Trend (Accuracy %)') + '</div>' +
+          '<div class="flex items-end gap-1.5 h-20 pt-2">';
+        st.trend.forEach((tr, i) => {
+          const clr = tr.acc >= 70 ? '#10b981' : (tr.acc >= 45 ? '#f59e0b' : '#f43f5e');
+          html += '<div class="flex-1 flex flex-col items-center justify-end h-full gap-1" title="' + esc(tr.title + ': ' + tr.acc + '%') + '">' +
+            '<span class="text-[9px] font-bold text-slate-500">' + tr.acc + '</span>' +
+            '<div class="pt-trend-bar" style="height:' + Math.max(6, Math.round(tr.acc * 0.56)) + 'px;background:' + clr + ';"></div>' +
+          '</div>';
+        });
+        html += '</div></div>';
+      }
+
+      bodyEl.innerHTML = html;
+
+      const weakBtn = document.getElementById('pt-practice-weak-btn');
+      if (weakBtn) {
+        weakBtn.addEventListener('click', () => launchWeakSubjectPractice(weakBtn.getAttribute('data-subj')));
+      }
+    };
+
+    if (refreshBtn) refreshBtn.addEventListener('click', () => window.renderPerformanceTracker());
+
+    // Auto-refresh whenever returning to Home or switching language
+    let lastSig = '';
+    setInterval(() => {
+      if (typeof state === 'undefined' || state.currentView !== 'home') return;
+      const sig = state.lang + '|' + (Array.isArray(state.history) ? state.history.length : 0) + '|' + (state.darkMode ? 1 : 0);
+      if (sig !== lastSig) {
+        lastSig = sig;
+        window.renderPerformanceTracker();
+      }
+    }, 500);
+
+    setTimeout(() => { window.renderPerformanceTracker(); }, 400);
   })();
   </script>
 </body>
