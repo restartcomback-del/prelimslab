@@ -1439,6 +1439,7 @@
             <span id="nav-bookmark-count" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-800">0</span>
           </button>
           <button data-nav="history" class="nav-tab px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-100 transition">History</button>
+                  <button type="button" id="smart-search-btn" onclick="window.openSmartSearch && window.openSmartSearch()" title="Search all questions (Shortcut: /)" aria-label="Search Questions" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-700 text-xs font-bold transition cursor-pointer shrink-0"><span>🔍</span><span class="hidden md:inline">Search</span></button>
                   <button id="supabase-auth-btn" type="button" onclick="openAuthModal()" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition shadow-sm shrink-0">Log In</button>
         </nav>
       </div>
@@ -2584,6 +2585,15 @@
           <button id="test-lang-toggle" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-bold transition">
             EN / हिन्दी
           </button>
+          <button type="button" id="smart-cam-btn" title="Turn Focus Camera ON/OFF (local preview only, nothing recorded)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-[11px] font-bold transition cursor-pointer whitespace-nowrap">
+            <span>📷</span><span class="hidden sm:inline">Cam</span><span id="smart-cam-state" class="text-[10px] opacity-75">OFF</span>
+          </button>
+          <button type="button" id="smart-autonext-btn" title="Auto-advance to next question after answering (Exam Mode)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-[11px] font-bold transition cursor-pointer whitespace-nowrap">
+            <span>⚡</span><span class="hidden sm:inline">Auto-Next</span><span id="smart-autonext-state" class="text-[10px] opacity-75">OFF</span>
+          </button>
+          <button type="button" id="q-note-toggle-btn" title="Add/view personal note for this question" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-300 text-slate-700 text-[11px] font-bold transition cursor-pointer whitespace-nowrap">
+            <span>📝</span><span class="hidden sm:inline">Note</span>
+          </button>
           <button id="test-fullscreen-btn" class="p-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition" title="Fullscreen Mode" aria-label="Fullscreen Mode">
             <i data-lucide="maximize-2" class="w-4 h-4"></i>
           </button>
@@ -2620,6 +2630,7 @@
                 <span id="q-difficulty-badge" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-xs font-semibold">Moderate</span>
                 <span id="q-type-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-medium">Statement-based</span>
                 <span id="q-year-badge" class="hidden px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-extrabold"></span>
+                <span id="q-pace-timer" title="Time spent on this question (UPSC pace: ~72s/Q)" class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 text-xs font-mono font-bold">⏱ 0:00</span>
               </div>
               <div class="flex items-center gap-2">
                 <span class="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">+2.00</span>
@@ -2704,6 +2715,8 @@
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" id="res-share-btn" onclick="window.openShareScoreModal && window.openShareScoreModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"><span>📤</span><span>Share Score</span></button>
+          <button type="button" id="res-retry-wrong-btn" onclick="window.retryWeakQuestions && window.retryWeakQuestions()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"><span>🔁</span><span id="res-retry-wrong-label">Retry Weak</span></button>
+          <button type="button" id="res-export-csv-btn" onclick="window.exportMistakesCSV && window.exportMistakesCSV()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold transition cursor-pointer"><span>📥</span><span id="res-export-csv-label">Export CSV</span></button>
           <button id="res-retake-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold transition">
             <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
             Retake
@@ -3858,9 +3871,35 @@
 
     function toAsciiDigits(val) {
       if (typeof val === 'string') {
-        return val.replace(/[\u0966-\u096F]/g, d => String(d.charCodeAt(0) - 0x0966));
+        let s = val.replace(/[\u0966-\u096F]/g, d => String(d.charCodeAt(0) - 0x0966));
+        const romanMap = [
+          ['प्रथम', 'I'], ['पहला', 'I'], ['पहली', 'I'],
+          ['द्वितीय', 'II'], ['दूसरा', 'II'], ['दूसरी', 'II'],
+          ['तृतीय', 'III'], ['तीसरा', 'III'], ['तीसरी', 'III'],
+          ['चतुर्थ', 'IV'], ['चौथा', 'IV'], ['चौथी', 'IV'],
+          ['पंचम', 'V'], ['पांचवां', 'V'], ['पांचवाँ', 'V'], ['पाँचवाँ', 'V'], ['पाँचवां', 'V'],
+          ['षष्ठ', 'VI'], ['छठा', 'VI'], ['छठी', 'VI'],
+          ['सप्तम', 'VII'], ['सातवां', 'VII'], ['सातवाँ', 'VII'],
+          ['अष्टम', 'VIII'], ['आठवां', 'VIII'], ['आठवाँ', 'VIII'],
+          ['नवम', 'IX'], ['नौवां', 'IX'], ['नौवाँ', 'IX'],
+          ['दशम', 'X'], ['दसवां', 'X'], ['दसवाँ', 'X']
+        ];
+        romanMap.forEach(([hi, rom]) => {
+          const re = new RegExp('(^|[\\n\\r]\\s*)' + hi + '\\s*([.):])', 'g');
+          s = s.replace(re, '$1' + rom + '$2');
+        });
+        s = s.replace(/(^|[\n\r]\s*)\((ए)\)/g, '$1(a)');
+        s = s.replace(/(^|[\n\r]\s*)\((बी)\)/g, '$1(b)');
+        s = s.replace(/(^|[\n\r]\s*)\((सी)\)/g, '$1(c)');
+        s = s.replace(/(^|[\n\r]\s*)\((डी)\)/g, '$1(d)');
+        return s;
       }
       if (Array.isArray(val)) return val.map(toAsciiDigits);
+      if (val && typeof val === 'object') {
+        const out = {};
+        Object.keys(val).forEach(k => { out[k] = toAsciiDigits(val[k]); });
+        return out;
+      }
       return val;
     }
 
@@ -4035,6 +4074,7 @@
     const HI_CACHE_KEY = 'prelimslab_hi_cache_v3';
     let HI_CACHE = {};
     try { HI_CACHE = JSON.parse(localStorage.getItem(HI_CACHE_KEY) || '{}') || {}; } catch (e) { HI_CACHE = {}; }
+    try { if (typeof toAsciiDigits === 'function' && HI_CACHE && typeof HI_CACHE === 'object') { HI_CACHE = toAsciiDigits(HI_CACHE); localStorage.setItem(HI_CACHE_KEY, JSON.stringify(HI_CACHE)); } } catch (e) {}
     const HI_INFLIGHT = new Set();
 
     function saveHiCache() {
@@ -4162,7 +4202,7 @@
           return await gtxTranslateChunk(ch, 'dict-chrome-ex');
         }
       }));
-      return out.join('\n');
+      return (typeof toAsciiDigits === 'function' ? toAsciiDigits(out.join('\n')) : out.join('\n'));
     }
 
     async function myMemoryTranslateEnToHi(text) {
@@ -4178,7 +4218,35 @@
         if (!t || /MYMEMORY WARNING/i.test(t)) throw new Error('MM limit');
         out.push(t);
       }
-      return out.join('\n');
+      return (typeof toAsciiDigits === 'function' ? toAsciiDigits(out.join('\n')) : out.join('\n'));
+    }
+
+    function protectMarkersAndNumbers(str) {
+      const tokens = [];
+      let s = String(str || '');
+      // Protect line-start Roman numeral / numeric / letter list markers (e.g. I., II., III., IV., 1., (i), (a))
+      s = s.replace(/(^|[\n\r]\s*)(?:\((?:i{1,3}|iv|v|vi{0,3}|ix|x|I{1,3}|IV|V|VI{0,3}|IX|X|[a-dA-D]|[0-9]{1,2})\)|(?:I{1,3}|IV|V|VI{0,3}|IX|X|[0-9]{1,2})[.)])/gm, (m, pre) => {
+        const marker = m.slice(pre.length);
+        const id = '__PLM' + tokens.length + '__';
+        tokens.push([id, marker]);
+        return pre + id;
+      });
+      // Protect standalone numbers, decimals, years, percentages
+      s = s.replace(/\b\d+(?:[.,]\d+)?%?/g, (num) => {
+        const id = '__PLN' + tokens.length + '__';
+        tokens.push([id, num]);
+        return id;
+      });
+      return { text: s, tokens };
+    }
+
+    function restoreMarkersAndNumbers(str, tokens) {
+      let s = String(str || '');
+      for (let i = 0; i < tokens.length; i++) {
+        const [id, orig] = tokens[i];
+        s = s.replace(new RegExp(id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), orig);
+      }
+      return typeof toAsciiDigits === 'function' ? toAsciiDigits(s) : s;
     }
 
     async function translateFieldEnToHi(text) {
@@ -4188,10 +4256,17 @@
       if (/^[\d\s.,+\-×÷=%/()⁻⁰¹²³⁴⁵⁶⁷⁸⁹:;]+$/.test(s)) return s;
       // Fast instant match for common pure code options
       const instant = applyInstantUpscHi(s);
-      if (instant !== s && !/[a-zA-Z]{3,}/.test(instant)) return instant;
-      try { return await gtxTranslateEnToHi(s); } catch (e1) {}
-      try { return await myMemoryTranslateEnToHi(s); } catch (e2) {}
-      return instant;
+      if (instant !== s && !/[a-zA-Z]{3,}/.test(instant)) return toAsciiDigits(instant);
+      const prot = protectMarkersAndNumbers(s);
+      try {
+        const out = await gtxTranslateEnToHi(prot.text);
+        return restoreMarkersAndNumbers(out, prot.tokens);
+      } catch (e1) {}
+      try {
+        const out2 = await myMemoryTranslateEnToHi(prot.text);
+        return restoreMarkersAndNumbers(out2, prot.tokens);
+      } catch (e2) {}
+      return toAsciiDigits(instant);
     }
 
     async function geminiTranslateQuestion(q) {
@@ -10675,6 +10750,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 
       // Hook browser / Android hardware Back button
       window.addEventListener('popstate', function() {
+        if (window._camPermActive) return;
         var moved = window.goBackOneStep();
         if (moved && window.history && typeof window.history.pushState === 'function') {
           try {
@@ -11319,6 +11395,1067 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
         });
       });
     };
+  })();
+  </script>
+
+  <!-- ==================== SMART FEATURES BUNDLE ==================== -->
+  <style id="smart-features-css">
+    #smart-autonext-btn.active {
+      background: #4f46e5 !important;
+      border-color: #4f46e5 !important;
+      color: #ffffff !important;
+    }
+    #q-note-toggle-btn.has-note {
+      background: #fef3c7 !important;
+      border-color: #f59e0b !important;
+      color: #92400e !important;
+    }
+    #q-pace-timer.pace-warn {
+      background: #fef3c7 !important;
+      border-color: #f59e0b !important;
+      color: #92400e !important;
+    }
+    #q-pace-timer.pace-high {
+      background: #ffe4e6 !important;
+      border-color: #f43f5e !important;
+      color: #9f1239 !important;
+    }
+    #smart-qnote-panel {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      width: min(340px, calc(100vw - 32px));
+      z-index: 60;
+      border-radius: 16px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.28);
+      padding: 12px 14px;
+    }
+    #smart-search-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 48px 14px 14px;
+    }
+    #smart-search-overlay.hidden,
+    #smart-qnote-panel.hidden {
+      display: none !important;
+    }
+    #smart-search-card {
+      width: min(640px, 100%);
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      box-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.35);
+      overflow: hidden;
+    }
+    #smart-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    #smart-toast.show { opacity: 1; }
+
+    /* Dark mode polish */
+    body.dark #smart-search-btn,
+    body.dark #smart-autonext-btn:not(.active),
+    body.dark #q-note-toggle-btn:not(.has-note),
+    body.dark #res-export-csv-btn {
+      background: #1e293b !important;
+      border-color: #334155 !important;
+      color: #e2e8f0 !important;
+    }
+    body.dark #q-pace-timer:not(.pace-warn):not(.pace-high) {
+      background: #1e293b !important;
+      border-color: #334155 !important;
+      color: #e2e8f0 !important;
+    }
+    body.dark #smart-qnote-panel,
+    body.dark #smart-search-card {
+      background: #0f172a !important;
+      border-color: #334155 !important;
+      color: #f1f5f9 !important;
+    }
+    body.dark #smart-search-input,
+    body.dark #smart-qnote-textarea {
+      background: #1e293b !important;
+      border-color: #475569 !important;
+      color: #f8fafc !important;
+    }
+    body.dark .smart-search-item {
+      background: #1e293b !important;
+      border-color: #334155 !important;
+    }
+    body.dark .smart-search-item:hover {
+      border-color: #818cf8 !important;
+    }
+  </style>
+
+  <!-- Floating Personal Question Note Panel -->
+  <div id="smart-qnote-panel" class="hidden">
+    <div class="flex items-center justify-between gap-2 mb-2">
+      <div class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+        <span>📝</span><span id="smart-qnote-title">Question Note</span>
+      </div>
+      <button type="button" id="smart-qnote-close" class="text-xs font-bold px-2 py-0.5 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer">✕</button>
+    </div>
+    <textarea id="smart-qnote-textarea" rows="3" placeholder="Save a quick trick, mnemonic, or key fact..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"></textarea>
+    <div class="flex items-center justify-between gap-2 mt-2">
+      <button type="button" id="smart-qnote-clear" class="text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">Clear</button>
+      <button type="button" id="smart-qnote-save" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold cursor-pointer">Save Note</button>
+    </div>
+  </div>
+
+  <!-- Instant All-Bank Quick Search Modal -->
+  <div id="smart-search-overlay" class="hidden" role="dialog" aria-modal="true" aria-label="Search Questions">
+    <div id="smart-search-card">
+      <div class="p-3.5 sm:p-4 border-b border-slate-200 flex items-center gap-2">
+        <span class="text-base">🔍</span>
+        <input id="smart-search-input" type="search" autocomplete="off" placeholder="Search topic, keyword, subject, or year (e.g. Monetary, 2022, Polity)..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <button type="button" id="smart-search-close" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="px-4 py-2 border-b border-slate-100 flex items-center justify-between gap-2 text-xs">
+        <span id="smart-search-count" class="font-semibold text-slate-600">Type at least 2 characters to search all questions.</span>
+        <button type="button" id="smart-search-practice-btn" class="hidden px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold cursor-pointer">▶ Practice Matched</button>
+      </div>
+      <div id="smart-search-results" class="p-3 sm:p-4 overflow-y-auto space-y-2 flex-1"></div>
+    </div>
+  </div>
+
+  <div id="smart-toast"></div>
+
+  <script id="smart-features-v1">
+  (function () {
+    const AUTO_KEY = 'prelimslab_autonext_v1';
+    const NOTE_KEY = 'prelimslab_qnotes_v1';
+    let qStartMs = Date.now();
+    let qTrackedKey = '';
+    let paceInterval = null;
+    let autoNextTimer = null;
+    let matchedSearchQs = [];
+
+    function showToast(msg) {
+      const el = document.getElementById('smart-toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    function loadNotes() {
+      try { return JSON.parse(localStorage.getItem(NOTE_KEY) || '{}') || {}; } catch (_) { return {}; }
+    }
+    function saveNotes(obj) {
+      try { localStorage.setItem(NOTE_KEY, JSON.stringify(obj)); } catch (_) {}
+    }
+
+    function getCurrentQ() {
+      if (typeof state === 'undefined' || !state.activeQuestions) return null;
+      return state.activeQuestions[state.currentIndex] || null;
+    }
+
+    function fmtSec(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return m + ':' + (r < 10 ? '0' : '') + r;
+    }
+
+    function isHi() {
+      return typeof state !== 'undefined' && state.lang === 'hi';
+    }
+
+    // ---------- 1. Auto-Next ----------
+    let autoNextOn = false;
+    try { autoNextOn = localStorage.getItem(AUTO_KEY) === '1'; } catch (_) {}
+
+    function syncAutoNextUI() {
+      const btn = document.getElementById('smart-autonext-btn');
+      const st = document.getElementById('smart-autonext-state');
+      if (!btn || !st) return;
+      btn.classList.toggle('active', autoNextOn);
+      st.textContent = autoNextOn ? 'ON' : 'OFF';
+    }
+
+    const autoBtn = document.getElementById('smart-autonext-btn');
+    if (autoBtn) {
+      syncAutoNextUI();
+      autoBtn.addEventListener('click', () => {
+        autoNextOn = !autoNextOn;
+        try { localStorage.setItem(AUTO_KEY, autoNextOn ? '1' : '0'); } catch (_) {}
+        syncAutoNextUI();
+        showToast(autoNextOn
+          ? (isHi() ? 'Auto-Next चालू है' : 'Auto-Next ON')
+          : (isHi() ? 'Auto-Next बंद है' : 'Auto-Next OFF'));
+      });
+    }
+
+    // Trigger Auto-Next gently when user clicks an option button inside #options-container (Exam Mode)
+    document.addEventListener('click', (e) => {
+      if (!autoNextOn) return;
+      if (typeof state === 'undefined' || state.currentView !== 'test') return;
+      if (state.selectedMode === 'practice') return; // let user read explanation in Practice mode
+      const optBtn = e.target && e.target.closest && e.target.closest('#options-container button, .option-btn, [data-opt-idx]');
+      if (!optBtn) return;
+      clearTimeout(autoNextTimer);
+      autoNextTimer = setTimeout(() => {
+        if (state.currentView !== 'test') return;
+        const maxIdx = (state.activeQuestions || []).length - 1;
+        if (state.currentIndex < maxIdx) {
+          const nextBtn = document.getElementById('btn-next-q') || document.getElementById('next-btn');
+          if (nextBtn) nextBtn.click();
+          else if (typeof renderQuestion === 'function') {
+            state.currentIndex += 1;
+            renderQuestion();
+          }
+        }
+      }, 550);
+    }, true);
+
+    // ---------- 2. Per-Question Live Pacing Timer ----------
+    function updatePaceTimer() {
+      const pill = document.getElementById('q-pace-timer');
+      if (!pill || typeof state === 'undefined' || state.currentView !== 'test') return;
+      const q = getCurrentQ();
+      const key = (state.activeTest ? state.activeTest.id : '') + ':' + state.currentIndex + ':' + (q ? q.id : '');
+      if (key !== qTrackedKey) {
+        qTrackedKey = key;
+        qStartMs = Date.now();
+        syncNoteBadge();
+      }
+      const sec = (Date.now() - qStartMs) / 1000;
+      pill.textContent = '⏱ ' + fmtSec(sec);
+      pill.classList.toggle('pace-warn', sec >= 60 && sec < 90);
+      pill.classList.toggle('pace-high', sec >= 90);
+    }
+
+    paceInterval = setInterval(updatePaceTimer, 1000);
+
+    // ---------- 3. Per-Question Personal Note ----------
+    function syncNoteBadge() {
+      const btn = document.getElementById('q-note-toggle-btn');
+      const ta = document.getElementById('smart-qnote-textarea');
+      const titleEl = document.getElementById('smart-qnote-title');
+      const q = getCurrentQ();
+      if (!btn || !q) return;
+      const notes = loadNotes();
+      const has = !!(notes[q.id] && notes[q.id].trim());
+      btn.classList.toggle('has-note', has);
+      if (ta) ta.value = notes[q.id] || '';
+      if (titleEl) titleEl.textContent = (isHi() ? 'प्रश्न नोट • ' : 'Question Note • ') + ('Q' + (state.currentIndex + 1));
+    }
+
+    const noteBtn = document.getElementById('q-note-toggle-btn');
+    const notePanel = document.getElementById('smart-qnote-panel');
+    const noteClose = document.getElementById('smart-qnote-close');
+    const noteSave = document.getElementById('smart-qnote-save');
+    const noteClear = document.getElementById('smart-qnote-clear');
+    const noteTA = document.getElementById('smart-qnote-textarea');
+
+    if (noteBtn && notePanel) {
+      noteBtn.addEventListener('click', () => {
+        syncNoteBadge();
+        notePanel.classList.toggle('hidden');
+        if (!notePanel.classList.contains('hidden') && noteTA) noteTA.focus();
+      });
+    }
+    if (noteClose && notePanel) {
+      noteClose.addEventListener('click', () => notePanel.classList.add('hidden'));
+    }
+    if (noteSave && noteTA) {
+      noteSave.addEventListener('click', () => {
+        const q = getCurrentQ();
+        if (!q) return;
+        const notes = loadNotes();
+        const val = noteTA.value.trim();
+        if (val) notes[q.id] = val;
+        else delete notes[q.id];
+        saveNotes(notes);
+        syncNoteBadge();
+        showToast(isHi() ? 'नोट सहेजा गया' : 'Note saved');
+        if (notePanel) notePanel.classList.add('hidden');
+      });
+    }
+    if (noteClear && noteTA) {
+      noteClear.addEventListener('click', () => {
+        const q = getCurrentQ();
+        if (!q) return;
+        const notes = loadNotes();
+        delete notes[q.id];
+        saveNotes(notes);
+        noteTA.value = '';
+        syncNoteBadge();
+        showToast(isHi() ? 'नोट हटाया गया' : 'Note cleared');
+      });
+    }
+
+    // ---------- 4. Retry Wrong + Skipped ----------
+    function getWeakQuestionsFromActive() {
+      if (typeof state === 'undefined' || !Array.isArray(state.activeQuestions)) return [];
+      const ans = state.answers || {};
+      return state.activeQuestions.filter(q => {
+        const picked = ans[q.id];
+        return picked === undefined || picked === null || Number(picked) !== Number(q.answer);
+      });
+    }
+
+    window.retryWeakQuestions = function () {
+      const weak = getWeakQuestionsFromActive();
+      if (!weak.length) {
+        showToast(isHi() ? 'कोई गलत या छूटा प्रश्न नहीं है!' : 'Perfect score! No weak questions.');
+        return;
+      }
+      const suite = {
+        id: 'retry-weak-' + Date.now(),
+        folderId: (state.activeTest && state.activeTest.folderId) || 'polity',
+        title: 'Retry Weak (' + weak.length + ' Qs)',
+        titleHi: 'कमज़ोर प्रश्न पुनः अभ्यास (' + weak.length + ' Qs)',
+        description: 'Wrong & skipped questions from previous test',
+        durationMin: Math.max(5, Math.ceil(weak.length * 1.2)),
+        questionIds: weak.map(q => q.id),
+        isCustom: true
+      };
+      if (typeof startTest === 'function') {
+        try {
+          state._customSuiteOverride = suite;
+          if (!state.customSuites) state.customSuites = [];
+          const existing = state.customSuites.filter(s => !String(s.id).startsWith('retry-weak-'));
+          state.customSuites = [suite].concat(existing).slice(0, 10);
+          if (typeof getAllQuestions === 'function') {
+            startTest(suite.id, 'practice', weak);
+          } else {
+            startTest(suite.id, 'practice');
+          }
+        } catch (err) {
+          state.activeTest = suite;
+          state.activeQuestions = weak.slice();
+          state.answers = {};
+          state.marked = {};
+          state.currentIndex = 0;
+          state.selectedMode = 'practice';
+          state.remainingSec = suite.durationMin * 60;
+          if (typeof switchView === 'function') switchView('test');
+          if (typeof renderQuestion === 'function') renderQuestion();
+        }
+      }
+    };
+
+    // ---------- 5. Export Wrong + Skipped as CSV ----------
+    function csvCell(v) {
+      const s = String(v == null ? '' : v).replace(/\r?\n/g, ' ').replace(/"/g, '""');
+      return '"' + s + '"';
+    }
+
+    window.exportMistakesCSV = function () {
+      const weak = getWeakQuestionsFromActive();
+      if (!weak.length) {
+        showToast(isHi() ? 'निर्यात के लिए कोई गलत प्रश्न नहीं' : 'No wrong/skipped questions to export');
+        return;
+      }
+      const notes = loadNotes();
+      const letters = ['A', 'B', 'C', 'D'];
+      const header = ['Question', 'Subject', 'Year', 'Your Answer', 'Correct Answer', 'Explanation', 'My Note'];
+      const rows = [header.map(csvCell).join(',')];
+      weak.forEach(q => {
+        const picked = (state.answers || {})[q.id];
+        const stem = q.stem || q.question || '';
+        const yourAns = (picked === undefined || picked === null)
+          ? 'Skipped'
+          : (letters[Number(picked)] || '') + ': ' + ((q.options || [])[Number(picked)] || '');
+        const corrAns = (letters[Number(q.answer)] || '') + ': ' + ((q.options || [])[Number(q.answer)] || '');
+        const expl = q.explanation || q.exp || '';
+        rows.push([stem, q.subject || '', q.year || '', yourAns, corrAns, expl, notes[q.id] || ''].map(csvCell).join(','));
+      });
+      const csv = '\uFEFF' + rows.join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeName = ((state.activeTest && state.activeTest.title) || 'test').replace(/[^a-z0-9]+/gi, '_').slice(0, 40);
+      a.href = url;
+      a.download = 'PrelimsLab_Mistakes_' + safeName + '.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(isHi() ? 'CSV डाउनलोड हो गई' : 'Mistakes CSV downloaded');
+    };
+
+    // ---------- 6. Instant All-Bank Quick Search ----------
+    let cachedPool = null;
+    function getAllSearchPool() {
+      if (cachedPool && cachedPool.length) return cachedPool;
+      const seen = new Set();
+      const pool = [];
+      function pushArr(arr, srcLabel) {
+        if (!Array.isArray(arr)) return;
+        arr.forEach(q => {
+          if (!q || !q.id || seen.has(q.id)) return;
+          if (Number(q.answer) < 0) return;
+          seen.add(q.id);
+          pool.push(Object.assign({ _src: srcLabel }, q));
+        });
+      }
+      if (typeof QUESTION_BANK !== 'undefined') pushArr(QUESTION_BANK, 'Mock');
+      if (typeof SECTION_PYQ_DATA !== 'undefined' && Array.isArray(SECTION_PYQ_DATA)) {
+        pushArr(SECTION_PYQ_DATA, 'PYQ');
+      } else if (typeof SECTION_PYQ_DATA !== 'undefined' && SECTION_PYQ_DATA && typeof SECTION_PYQ_DATA === 'object') {
+        Object.values(SECTION_PYQ_DATA).forEach(v => { if (Array.isArray(v)) pushArr(v, 'PYQ'); });
+      }
+      if (typeof PRED_2027_DATA !== 'undefined' && PRED_2027_DATA && Array.isArray(PRED_2027_DATA.questions)) {
+        pushArr(PRED_2027_DATA.questions, '2027');
+      }
+      cachedPool = pool;
+      return pool;
+    }
+
+    const searchOverlay = document.getElementById('smart-search-overlay');
+    const searchInput = document.getElementById('smart-search-input');
+    const searchClose = document.getElementById('smart-search-close');
+    const searchResults = document.getElementById('smart-search-results');
+    const searchCount = document.getElementById('smart-search-count');
+    const searchPracticeBtn = document.getElementById('smart-search-practice-btn');
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function runSearch(raw) {
+      const q = String(raw || '').trim().toLowerCase();
+      if (!searchResults || !searchCount || !searchPracticeBtn) return;
+      if (q.length < 2) {
+        matchedSearchQs = [];
+        searchPracticeBtn.classList.add('hidden');
+        searchCount.textContent = isHi()
+          ? 'खोजने के लिए कम से कम 2 अक्षर लिखें।'
+          : 'Type at least 2 characters to search all questions.';
+        searchResults.innerHTML = '';
+        return;
+      }
+      const pool = getAllSearchPool();
+      const hits = [];
+      for (let i = 0; i < pool.length; i++) {
+        const item = pool[i];
+        const hay = ((item.stem || '') + ' ' + (item.stemHi || '') + ' ' + (item.subject || '') + ' ' + (item.topic || '') + ' ' + (item.year || '')).toLowerCase();
+        if (hay.indexOf(q) !== -1) hits.push(item);
+      }
+      matchedSearchQs = hits;
+      searchCount.textContent = isHi()
+        ? (hits.length + ' प्रश्न मिले')
+        : (hits.length + ' question' + (hits.length === 1 ? '' : 's') + ' found');
+      searchPracticeBtn.classList.toggle('hidden', hits.length === 0);
+      const top = hits.slice(0, 20);
+      if (!top.length) {
+        searchResults.innerHTML = '<div class="text-xs text-slate-500 text-center py-8">' + (isHi() ? 'कोई प्रश्न नहीं मिला।' : 'No matching questions found.') + '</div>';
+        return;
+      }
+      searchResults.innerHTML = top.map((item, idx) => {
+        const txt = isHi() && item.stemHi ? item.stemHi : (item.stem || '');
+        const badge = item.year ? ('PYQ ' + item.year) : (item._src || 'Mock');
+        return '<div class="smart-search-item rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-1.5">'
+          + '<div class="flex items-center justify-between gap-2 text-[10px] font-bold">'
+          + '<span class="text-indigo-700">' + esc(item.subject || 'GS') + '</span>'
+          + '<span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600">' + esc(badge) + '</span>'
+          + '</div>'
+          + '<div class="text-xs text-slate-800 leading-snug">' + esc(txt.slice(0, 220)) + (txt.length > 220 ? '…' : '') + '</div>'
+          + '</div>';
+      }).join('');
+    }
+
+    window.openSmartSearch = function () {
+      if (!searchOverlay) return;
+      searchOverlay.classList.remove('hidden');
+      if (searchInput) {
+        setTimeout(() => searchInput.focus(), 40);
+        runSearch(searchInput.value);
+      }
+    };
+
+    if (searchClose && searchOverlay) {
+      searchClose.addEventListener('click', () => searchOverlay.classList.add('hidden'));
+      searchOverlay.addEventListener('click', (e) => {
+        if (e.target === searchOverlay) searchOverlay.classList.add('hidden');
+      });
+    }
+    if (searchInput) {
+      let t;
+      searchInput.addEventListener('input', () => {
+        clearTimeout(t);
+        t = setTimeout(() => runSearch(searchInput.value), 120);
+      });
+    }
+    if (searchPracticeBtn) {
+      searchPracticeBtn.addEventListener('click', () => {
+        if (!matchedSearchQs.length) return;
+        const sample = matchedSearchQs.slice(0, 25);
+        const qLabel = (searchInput && searchInput.value.trim()) || 'Search';
+        const suite = {
+          id: 'search-' + Date.now(),
+          folderId: sample[0].folderId || 'polity',
+          title: 'Search: ' + qLabel + ' (' + sample.length + ' Qs)',
+          durationMin: Math.max(5, Math.ceil(sample.length * 1.2)),
+          questionIds: sample.map(q => q.id),
+          isCustom: true
+        };
+        if (searchOverlay) searchOverlay.classList.add('hidden');
+        state.activeTest = suite;
+        state.activeQuestions = sample.slice();
+        state.answers = {};
+        state.marked = {};
+        state.currentIndex = 0;
+        state.selectedMode = 'practice';
+        state.remainingSec = suite.durationMin * 60;
+        if (typeof switchView === 'function') switchView('test');
+        if (typeof renderQuestion === 'function') renderQuestion();
+      });
+    }
+
+    // Keyboard shortcut: "/" opens quick search when not typing in an input
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName || '').toLowerCase();
+      if (e.key === '/' && tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
+        e.preventDefault();
+        window.openSmartSearch();
+      } else if (e.key === 'Escape') {
+        if (searchOverlay && !searchOverlay.classList.contains('hidden')) searchOverlay.classList.add('hidden');
+        if (notePanel && !notePanel.classList.contains('hidden')) notePanel.classList.add('hidden');
+      }
+    });
+  })();
+  </script>
+
+  <!-- ==================== FOCUS CAMERA PiP BUNDLE ==================== -->
+  <style id="smart-camera-css">
+    #smart-cam-btn.active {
+      background: #059669 !important;
+      border-color: #059669 !important;
+      color: #ffffff !important;
+    }
+    #smart-cam-pip {
+      position: fixed;
+      right: 16px;
+      bottom: 72px;
+      width: 210px;
+      z-index: 9999;
+      border-radius: 16px;
+      border: 2px solid #0f172a;
+      background: #0f172a;
+      box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.45);
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+    #smart-cam-pip.hidden { display: none !important; }
+    #smart-cam-pip.minimized #smart-cam-body { display: none !important; }
+    #smart-cam-pip.minimized { width: 148px; }
+    @media (max-width: 640px) {
+      #smart-cam-pip { width: 138px; right: 10px; bottom: 68px; }
+    }
+    #smart-cam-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 8px;
+      background: rgba(15, 23, 42, 0.92);
+      color: #f8fafc;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: grab;
+    }
+    #smart-cam-header:active { cursor: grabbing; }
+    #smart-cam-body {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #020617;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #smart-cam-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+    #smart-cam-status-msg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      font-size: 10px;
+      line-height: 1.3;
+      color: #e2e8f0;
+      background: rgba(2, 6, 23, 0.88);
+    }
+    #smart-cam-status-msg.hidden { display: none !important; }
+    .smart-cam-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #22c55e;
+      box-shadow: 0 0 6px #22c55e;
+    }
+    body.dark #smart-cam-btn:not(.active) {
+      background: #1e293b !important;
+      border-color: #334155 !important;
+      color: #e2e8f0 !important;
+    }
+    body.dark #smart-cam-pip {
+      border-color: #475569 !important;
+    }
+  </style>
+
+  <!-- Floating Local Focus Camera Window -->
+  <div id="smart-cam-pip" class="hidden" aria-label="Focus Camera Preview">
+    <div id="smart-cam-header">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <span class="smart-cam-dot" id="smart-cam-dot"></span>
+        <span id="smart-cam-title" class="truncate">Focus Cam</span>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" id="smart-cam-min" title="Minimize / Expand" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] leading-none cursor-pointer">–</button>
+        <button type="button" id="smart-cam-close" title="Turn Camera OFF" class="px-1.5 py-0.5 rounded bg-rose-500/80 hover:bg-rose-500 text-[10px] leading-none cursor-pointer">✕</button>
+      </div>
+    </div>
+    <div id="smart-cam-body">
+      <div style="position:absolute;left:6px;bottom:6px;z-index:2;background:rgba(15,23,42,0.72);color:#e2e8f0;font-size:9px;font-weight:700;padding:2px 6px;border-radius:999px;pointer-events:none;">🔒 Local only</div>
+      <video id="smart-cam-video" autoplay muted playsinline></video>
+      <div id="smart-cam-status-msg" class="hidden"></div>
+    </div>
+  </div>
+
+  <script id="smart-camera-v1">
+  (function () {
+    const CAM_PREF_KEY = 'prelimslab_cam_enabled_v1';
+    const CAM_RESUME_KEY = 'prelimslab_cam_resume_v1';
+
+    function saveCamResumeSnapshot() {
+      try {
+        if (typeof state === 'undefined' || state.currentView !== 'test' || !state.activeTest) return;
+        const qIds = (state.activeQuestions || []).map(q => q.id).filter(Boolean);
+        if (!qIds.length) return;
+        const snap = {
+          ts: Date.now(),
+          activeTest: state.activeTest,
+          questionIds: qIds,
+          answers: state.answers || {},
+          marked: state.marked || {},
+          currentIndex: state.currentIndex || 0,
+          remainingSec: state.remainingSec || 1800,
+          selectedMode: state.selectedMode || 'exam'
+        };
+        localStorage.setItem(CAM_RESUME_KEY, JSON.stringify(snap));
+      } catch (_) {}
+    }
+
+    function clearCamResumeSnapshot() {
+      try { localStorage.removeItem(CAM_RESUME_KEY); } catch (_) {}
+    }
+
+    function lookupQuestionByIdMap() {
+      const map = {};
+      function addArr(arr) {
+        if (!Array.isArray(arr)) return;
+        arr.forEach(q => { if (q && q.id) map[q.id] = q; });
+      }
+      if (typeof getAllQuestions === 'function') {
+        try { addArr(getAllQuestions()); } catch (_) {}
+      }
+      if (typeof QUESTION_BANK !== 'undefined') addArr(QUESTION_BANK);
+      if (typeof SECTION_PYQ_DATA !== 'undefined') {
+        if (Array.isArray(SECTION_PYQ_DATA)) addArr(SECTION_PYQ_DATA);
+        else if (SECTION_PYQ_DATA && typeof SECTION_PYQ_DATA === 'object') {
+          Object.values(SECTION_PYQ_DATA).forEach(v => { if (Array.isArray(v)) addArr(v); });
+        }
+      }
+      if (typeof PRED_2027_DATA !== 'undefined' && PRED_2027_DATA && Array.isArray(PRED_2027_DATA.questions)) {
+        addArr(PRED_2027_DATA.questions);
+      }
+      return map;
+    }
+
+    function tryAutoRestoreTestAfterCamReload() {
+      try {
+        const raw = localStorage.getItem(CAM_RESUME_KEY);
+        if (!raw) return false;
+        const snap = JSON.parse(raw);
+        clearCamResumeSnapshot();
+        if (!snap || !snap.activeTest || !Array.isArray(snap.questionIds) || !snap.questionIds.length) return false;
+        if (Date.now() - (snap.ts || 0) > 120000) return false;
+        const qMap = lookupQuestionByIdMap();
+        const qs = snap.questionIds.map(id => qMap[id]).filter(Boolean);
+        if (!qs.length) return false;
+        state.activeTest = snap.activeTest;
+        state.activeQuestions = qs;
+        state.answers = snap.answers || {};
+        state.marked = snap.marked || {};
+        state.currentIndex = Math.min(qs.length - 1, Math.max(0, snap.currentIndex || 0));
+        state.remainingSec = snap.remainingSec || 1800;
+        state.selectedMode = snap.selectedMode || 'exam';
+        if (typeof switchView === 'function') switchView('test');
+        if (typeof renderQuestion === 'function') renderQuestion();
+        if (typeof startTimer === 'function' && state.selectedMode === 'exam') startTimer();
+        return true;
+      } catch (_) {
+        clearCamResumeSnapshot();
+        return false;
+      }
+    }
+    const pip = document.getElementById('smart-cam-pip');
+    const video = document.getElementById('smart-cam-video');
+    const btn = document.getElementById('smart-cam-btn');
+    const btnState = document.getElementById('smart-cam-state');
+    const minBtn = document.getElementById('smart-cam-min');
+    const closeBtn = document.getElementById('smart-cam-close');
+    const statusMsg = document.getElementById('smart-cam-status-msg');
+    const dot = document.getElementById('smart-cam-dot');
+    const header = document.getElementById('smart-cam-header');
+    const titleEl = document.getElementById('smart-cam-title');
+
+    let camStream = null;
+    let camEnabled = false;
+    let starting = false;
+    let lastView = '';
+    let hangTimer = null;
+
+    try { camEnabled = localStorage.getItem(CAM_PREF_KEY) === '1'; } catch (_) {}
+
+    function isHi() {
+      return typeof state !== 'undefined' && state.lang === 'hi';
+    }
+
+    function syncBtn() {
+      if (!btn || !btnState) return;
+      btn.classList.toggle('active', camEnabled);
+      btnState.textContent = camEnabled ? 'ON' : 'OFF';
+      if (titleEl) titleEl.textContent = isHi() ? 'फ़ोकस कैमरा' : 'Focus Cam';
+    }
+
+    function clearHangTimer() {
+      if (hangTimer) {
+        clearTimeout(hangTimer);
+        hangTimer = null;
+      }
+    }
+
+    function ensureVisibleInViewport() {
+      if (!pip) return;
+      pip.classList.remove('hidden');
+      const rect = pip.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) {
+        pip.style.left = '';
+        pip.style.top = '';
+        pip.style.right = '16px';
+        pip.style.bottom = '72px';
+        return;
+      }
+      const outOfBounds = rect.right < 20 || rect.left > window.innerWidth - 20 || rect.bottom < 20 || rect.top > window.innerHeight - 20;
+      if (outOfBounds) {
+        pip.style.left = '';
+        pip.style.top = '';
+        pip.style.right = '16px';
+        pip.style.bottom = '72px';
+      }
+    }
+
+    function setMsg(text, showRetry) {
+      if (!statusMsg) return;
+      if (!text) {
+        statusMsg.classList.add('hidden');
+        statusMsg.innerHTML = '';
+        return;
+      }
+      statusMsg.innerHTML = '';
+      const box = document.createElement('div');
+      box.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:6px;';
+      const p = document.createElement('div');
+      p.textContent = text;
+      box.appendChild(p);
+      if (showRetry) {
+        const rb = document.createElement('button');
+        rb.type = 'button';
+        rb.textContent = isHi() ? '🔄 पुनः प्रयास' : '🔄 Retry';
+        rb.style.cssText = 'padding:3px 10px;border-radius:999px;border:1px solid #818cf8;background:#4f46e5;color:#fff;font-size:10px;font-weight:700;cursor:pointer;';
+        rb.addEventListener('pointerdown', (e) => e.stopPropagation());
+        rb.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          stopCameraStream();
+          startCameraStream();
+        });
+        box.appendChild(rb);
+      }
+      statusMsg.appendChild(box);
+      statusMsg.classList.remove('hidden');
+    }
+
+    function stopCameraStream() {
+      clearHangTimer();
+      starting = false;
+      if (camStream) {
+        try { camStream.getTracks().forEach(t => t.stop()); } catch (_) {}
+        camStream = null;
+      }
+      if (video) {
+        try {
+          video.pause();
+          video.srcObject = null;
+        } catch (_) {}
+      }
+      if (dot) dot.style.background = '#94a3b8';
+    }
+
+    async function getStreamWithFallback() {
+      try {
+        return await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'user' },
+          audio: false
+        });
+      } catch (e1) {
+        if (e1 && (e1.name === 'NotAllowedError' || e1.name === 'PermissionDeniedError' || e1.name === 'SecurityError')) {
+          throw e1;
+        }
+        return await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      }
+    }
+
+    function attachAndPlay(stream) {
+      if (!video) return;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.setAttribute('muted', '');
+      video.setAttribute('autoplay', '');
+      video.setAttribute('playsinline', 'true');
+      video.setAttribute('webkit-playsinline', 'true');
+      video.style.display = 'block';
+      video.style.width = '100%';
+      video.style.height = '100%';
+      video.style.objectFit = 'cover';
+      video.srcObject = stream;
+
+      const onLive = () => {
+        clearHangTimer();
+        setMsg('', false);
+        if (dot) dot.style.background = '#22c55e';
+        ensureVisibleInViewport();
+      };
+      video.onloadedmetadata = () => {
+        video.play().then(onLive).catch(onLive);
+      };
+      video.onplaying = onLive;
+      const playP = video.play();
+      if (playP && typeof playP.then === 'function') {
+        playP.then(onLive).catch(() => {});
+      }
+    }
+
+    function startCameraStream() {
+      if (!pip || !video) return;
+      ensureVisibleInViewport();
+
+      if (camStream && camStream.active) {
+        attachAndPlay(camStream);
+        return;
+      }
+      if (starting) return;
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        if (dot) dot.style.background = '#f43f5e';
+        const isInsecure = location && location.protocol === 'http:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1';
+        setMsg(isInsecure
+          ? (isHi() ? 'कैमरा के लिए HTTPS ज़रूरी है (GitHub Pages पर खोलें)।' : 'Camera requires HTTPS. Open on GitHub Pages.')
+          : (isHi() ? 'इस ब्राउज़र/प्रिव्यू में कैमरा सपोर्ट नहीं है।' : 'Camera blocked in this browser/preview.'), true);
+        return;
+      }
+
+      starting = true;
+      setMsg(isHi() ? 'कैमरा शुरू हो रहा है...' : 'Starting camera...', false);
+      clearHangTimer();
+      hangTimer = setTimeout(() => {
+        if (starting && !camStream) {
+          starting = false;
+          if (dot) dot.style.background = '#f59e0b';
+          const isIframe = (() => { try { return window.self !== window.top; } catch (_) { return true; } })();
+          setMsg(isIframe
+            ? (isHi() ? 'इस प्रिव्यू में लाइव कैमरा ब्लॉक है। अपनी GitHub Pages साइट पर खोलें।' : 'Live camera is blocked in preview. Open your GitHub Pages link.')
+            : (isHi() ? 'कैमरा अनुमति पूरी नहीं हुई। Retry दबाएं।' : 'Camera did not respond. Tap Retry.'), true);
+        }
+      }, 8000);
+
+      // Protect active test against Android Chrome permission reload or stray popstate
+      window._camPermActive = true;
+      saveCamResumeSnapshot();
+
+      // Call getUserMedia immediately from the current gesture/call
+      getStreamWithFallback().then((stream) => {
+        clearHangTimer();
+        starting = false;
+        setTimeout(() => { window._camPermActive = false; }, 1500);
+        setTimeout(() => { clearCamResumeSnapshot(); }, 2000);
+        if (!camEnabled) {
+          try { stream.getTracks().forEach(t => t.stop()); } catch (_) {}
+          pip.classList.add('hidden');
+          return;
+        }
+        camStream = stream;
+        ensureVisibleInViewport();
+        attachAndPlay(stream);
+      }).catch((err) => {
+        clearHangTimer();
+        starting = false;
+        setTimeout(() => { window._camPermActive = false; }, 1500);
+        setTimeout(() => { clearCamResumeSnapshot(); }, 2000);
+        ensureVisibleInViewport();
+        if (dot) dot.style.background = '#f43f5e';
+        const name = (err && err.name) || '';
+        const isIframe = (() => { try { return window.self !== window.top; } catch (_) { return true; } })();
+        let msg;
+        if (name === 'NotAllowedError' || name === 'PermissionDeniedError' || name === 'SecurityError') {
+          msg = isIframe
+            ? (isHi() ? 'इस प्रिव्यू में कैमरा ब्लॉक है — GitHub Pages लिंक पर खोलें।' : 'Camera is blocked in preview — open your GitHub Pages link.')
+            : (isHi() ? 'कैमरा अनुमति नहीं मिली। ब्राउज़र में Allow करें।' : 'Permission denied. Allow camera in browser settings.');
+        } else if (name === 'NotReadableError' || name === 'TrackStartError') {
+          msg = isHi() ? 'कैमरा किसी अन्य ऐप में व्यस्त है।' : 'Camera is busy in another app.';
+        } else {
+          msg = isHi() ? 'कैमरा नहीं मिला।' : 'No camera detected.';
+        }
+        setMsg(msg, true);
+      });
+    }
+
+    function setCameraEnabled(on) {
+      camEnabled = !!on;
+      try { localStorage.setItem(CAM_PREF_KEY, camEnabled ? '1' : '0'); } catch (_) {}
+      syncBtn();
+      if (camEnabled) {
+        startCameraStream();
+      } else {
+        stopCameraStream();
+        if (pip) pip.classList.add('hidden');
+      }
+    }
+
+    if (btn) {
+      btn.setAttribute('type', 'button');
+      syncBtn();
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setCameraEnabled(!camEnabled);
+      });
+    }
+    if (closeBtn) {
+      closeBtn.setAttribute('type', 'button');
+      closeBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+      closeBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setCameraEnabled(false);
+      });
+    }
+    if (minBtn && pip) {
+      minBtn.setAttribute('type', 'button');
+      minBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+      minBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const isMin = pip.classList.toggle('minimized');
+        minBtn.textContent = isMin ? '+' : '–';
+      });
+    }
+
+    // Watch view changes safely: keep pip visible whenever test is active & camEnabled is true
+    setInterval(() => {
+      if (typeof state === 'undefined') return;
+      const v = state.currentView || '';
+      if (!v) return;
+      if (v !== lastView) {
+        lastView = v;
+        syncBtn();
+        if (v === 'test' && camEnabled) {
+          startCameraStream();
+        } else if (v !== 'test') {
+          stopCameraStream();
+          if (pip) pip.classList.add('hidden');
+        }
+      } else if (v === 'test' && camEnabled && pip && pip.classList.contains('hidden')) {
+        ensureVisibleInViewport();
+      }
+    }, 350);
+
+    window.addEventListener('resize', () => {
+      if (camEnabled && typeof state !== 'undefined' && state.currentView === 'test') {
+        ensureVisibleInViewport();
+      }
+    });
+    window.addEventListener('pagehide', stopCameraStream);
+
+    // Smooth drag (mouse + touch) for floating camera window
+    if (header && pip) {
+      let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+      header.addEventListener('pointerdown', (e) => {
+        if (e.target && e.target.closest('button')) return;
+        dragging = true;
+        const rect = pip.getBoundingClientRect();
+        pip.style.left = rect.left + 'px';
+        pip.style.top = rect.top + 'px';
+        pip.style.right = 'auto';
+        pip.style.bottom = 'auto';
+        startX = e.clientX;
+        startY = e.clientY;
+        origLeft = rect.left;
+        origTop = rect.top;
+        if (header.setPointerCapture) {
+          try { header.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+      });
+      header.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const maxX = window.innerWidth - pip.offsetWidth - 4;
+        const maxY = window.innerHeight - pip.offsetHeight - 4;
+        const nx = Math.max(4, Math.min(maxX, origLeft + (e.clientX - startX)));
+        const ny = Math.max(4, Math.min(maxY, origTop + (e.clientY - startY)));
+        pip.style.left = nx + 'px';
+        pip.style.top = ny + 'px';
+      });
+      header.addEventListener('pointerup', () => { dragging = false; });
+      header.addEventListener('pointercancel', () => { dragging = false; });
+    }
+
+    // If Android Chrome reloaded the tab on first-time camera permission grant, restore the exact test immediately!
+    setTimeout(() => {
+      if (tryAutoRestoreTestAfterCamReload() && camEnabled) {
+        startCameraStream();
+      }
+    }, 300);
   })();
   </script>
 </body>
